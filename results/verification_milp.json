@@ -1,0 +1,23 @@
+{
+ "instance": "81 provinces, 33 historical scenarios, p=5, alpha=0.5, criterion=expected, scope=all (system-wide cost)",
+ "heuristic_depots": [
+  "Diyarbakır",
+  "İstanbul",
+  "İzmir",
+  "Kırıkkale",
+  "Osmaniye"
+ ],
+ "heuristic_objective": 170.06582587470086,
+ "milp": {
+  "status": "OPTIMAL",
+  "depots": [
+   "Diyarbakır",
+   "İstanbul",
+   "İzmir",
+   "Kırıkkale",
+   "Osmaniye"
+  ],
+  "objective": 170.06582587470086,
+  "seconds": 41
+ }
+}

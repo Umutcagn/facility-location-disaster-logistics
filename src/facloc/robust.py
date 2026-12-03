@@ -27,16 +27,27 @@ from .models import Solution, assign_nearest
 from .scenarios import SURGE, Scenario
 
 
-def scenario_demand(net: Network, scen: Scenario, surge: float = SURGE) -> np.ndarray:
+def scenario_demand(net: Network, scen: Scenario, surge: float = SURGE,
+                    scope: str = "all") -> np.ndarray:
+    """Relief demand in a disaster scenario.
+
+    scope="all":      every province, affected ones multiplied by `surge` (system-wide cost).
+    scope="affected": only the affected provinces (how far relief travels to the victims)."""
+    if scope not in ("all", "affected"):
+        raise ValueError(scope)
     w = net.demand.copy()
     if scen.affected:
         w[list(scen.affected)] *= surge
+        if scope == "affected":
+            mask = np.zeros(net.n, bool)
+            mask[list(scen.affected)] = True
+            w[~mask] = 0.0
     return w
 
 
 def robust_p_median(net: Network, p: int, scenarios: list[Scenario], alpha: float = 0.5,
                     criterion: str = "expected", surge: float = SURGE, fixed=(), forbidden=(),
-                    time_limit: float = 600, gap: float = 1e-6) -> Solution:
+                    time_limit: float = 600, gap: float = 1e-6, scope: str = "all") -> Solution:
     n = net.n
     scen = [Scenario("normal")] + list(scenarios)
     tot = sum(s.weight for s in scenarios) or 1.0
@@ -48,7 +59,7 @@ def robust_p_median(net: Network, p: int, scenarios: list[Scenario], alpha: floa
     blocks = []
     for k, s in enumerate(scen):
         usable = [j for j in range(n) if j not in s.affected] if k else list(range(n))
-        w = scenario_demand(net, s, surge) if k else net.demand
+        w = scenario_demand(net, s, surge, scope) if k else net.demand
         W = w.sum()
         idx = {}
         for i in range(n):
@@ -110,12 +121,13 @@ class _Objective:
     """Vectorised robust objective for many candidate depot sets at once."""
 
     def __init__(self, net: Network, scenarios: list[Scenario], alpha: float, criterion: str,
-                 surge: float):
+                 surge: float, scope: str = "all"):
         if criterion not in ("expected", "worst"):
             raise ValueError(criterion)
         self.d = net.dist
         scen = [Scenario("normal")] + list(scenarios)
-        w = np.array([scenario_demand(net, s, surge) for s in scen])
+        w = np.array([scenario_demand(net, s, surge, scope if k else "all")
+                      for k, s in enumerate(scen)])
         self.w = w / w.sum(axis=1, keepdims=True)                # (S+1, n)
         self.lost = np.zeros((len(scen), net.n), bool)            # lost[s, j]
         for k, s in enumerate(scen):
@@ -133,7 +145,8 @@ class _Objective:
         dsub = self.d[:, sets].transpose(1, 0, 2)                 # (m, n, p)
         lost = self.lost[:, sets].transpose(1, 0, 2)              # (m, S+1, p)
         dd = np.where(lost[:, :, None, :], np.inf, dsub[:, None, :, :])  # (m, S+1, n, p)
-        cost = (dd.min(axis=3) * self.w[None]).sum(axis=2)       # (m, S+1)
+        with np.errstate(invalid="ignore"):                       # inf * 0 when all depots lost
+            cost = (dd.min(axis=3) * self.w[None]).sum(axis=2)   # (m, S+1)
         cost = np.nan_to_num(cost, nan=np.inf, posinf=1e12)
         dis = cost[:, 1:] @ self.pi if self.criterion == "expected" else cost[:, 1:].max(axis=1)
         return (1 - self.alpha) * cost[:, 0] + self.alpha * dis
@@ -141,11 +154,12 @@ class _Objective:
 
 def robust_local_search(net: Network, p: int, scenarios: list[Scenario], alpha: float = 0.5,
                         criterion: str = "expected", surge: float = SURGE, fixed=(),
-                        forbidden=(), restarts: int = 50, seed: int = 0) -> Solution:
+                        forbidden=(), restarts: int = 50, seed: int = 0,
+                        scope: str = "all") -> Solution:
     """Best-improvement vertex substitution (Teitz & Bart 1968) from random starts.
 
     Heuristic: no optimality proof. tests/ checks it against brute force and the MILP."""
-    f = _Objective(net, scenarios, alpha, criterion, surge)
+    f = _Objective(net, scenarios, alpha, criterion, surge, scope)
     fixed, forbidden = list(fixed), set(forbidden)
     free = np.array([j for j in range(net.n) if j not in forbidden and j not in fixed])
     rng = np.random.default_rng(seed)
@@ -171,8 +185,9 @@ def robust_local_search(net: Network, p: int, scenarios: list[Scenario], alpha: 
 
 
 def robust_objective(net: Network, open_sites, scenarios: list[Scenario], alpha: float = 0.5,
-                     criterion: str = "expected", surge: float = SURGE) -> float:
-    return float(_Objective(net, scenarios, alpha, criterion, surge)(np.array([list(open_sites)]))[0])
+                     criterion: str = "expected", surge: float = SURGE,
+                     scope: str = "all") -> float:
+    return float(_Objective(net, scenarios, alpha, criterion, surge, scope)(np.array([list(open_sites)]))[0])
 
 
 @dataclass

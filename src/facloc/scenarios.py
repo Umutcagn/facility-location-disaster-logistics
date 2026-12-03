@@ -7,7 +7,7 @@ surface-rupture-length regression of Wells & Coppersmith (1994). The province wh
 is nearest the epicentre is always affected. K_FOOTPRINT = 1.3 was calibrated against the two
 events with official province lists (2023 Kahramanmaraş: 11 declared disaster provinces;
 1999 İzmit: provinces with deaths, Bolu+Düzce as Düzce was part of Bolu at the time),
-see scripts/calibrate_footprint.py. This is a coarse proxy for a damage footprint,
+see step 1 of scripts/run_study.py and results/calibration.csv. This is a coarse proxy for a damage footprint,
 not a seismic hazard model.
 """
 from __future__ import annotations
@@ -63,6 +63,13 @@ def historical_scenarios(net: Network, k: float = K_FOOTPRINT,
         out.append(Scenario(ev, footprint(net, g.lat, g.lon, g.mag, k), 1.0,
                             int(str(g.date.iloc[0])[:4]), float(g.mag.max())))
     return out
+
+
+def synthetic_scenarios(net: Network, mag: float = 7.0, k: float = K_FOOTPRINT) -> list[Scenario]:
+    """Hazard-agnostic set: one equally weighted earthquake of magnitude `mag` centred on every
+    province centre. Uses no historical event, so the historical catalogue stays a clean test set."""
+    return [Scenario(f"synthetic-{net.names[i]}", footprint(net, net.lat[i], net.lon[i], mag, k),
+                     1.0, None, mag) for i in range(net.n)]
 
 
 def named_scenario(net: Network, name: str, provinces) -> Scenario:

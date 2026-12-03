@@ -1,0 +1,360 @@
+<title>Afet Deposu Yer Seçimi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a field-report column (max 1120px) — summary first, then map, then the evidence. */
+:root {
+  --bg: #f6f7f8; --surface: #ffffff; --ink: #14181d; --ink-2: #4a525c; --ink-3: #737c87;
+  --rule: #dde1e6; --grid: #e9ecef;
+  --robust: #2a78d6; --pmed: #eb6834; --other: #8a939d;
+  --hit: #e34948; --hit-soft: #f8d6d5; --good: #1f8a4c; --warn: #b26b00;
+  --dot: #7c8a99;
+  --f-display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-data: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121417; --surface: #1a1d21; --ink: #eef0f2; --ink-2: #b9c0c8; --ink-3: #8b939c;
+  --rule: #2c3137; --grid: #24282d;
+  --robust: #3987e5; --pmed: #d95926; --other: #7d8690;
+  --hit: #e66767; --hit-soft: #4a2526; --good: #3fb370; --warn: #d39a2c; --dot: #8a97a5;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121417; --surface: #1a1d21; --ink: #eef0f2; --ink-2: #b9c0c8; --ink-3: #8b939c;
+  --rule: #2c3137; --grid: #24282d;
+  --robust: #3987e5; --pmed: #d95926; --other: #7d8690;
+  --hit: #e66767; --hit-soft: #4a2526; --good: #3fb370; --warn: #d39a2c; --dot: #8a97a5;
+  color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; display: grid; gap: 40px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: .01em; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; line-height: 1.05; }
+h2 { font-size: 1.6rem; font-weight: 600; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-family: var(--f-data); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.lede { color: var(--ink-2); font-size: 1.1rem; }
+section { display: grid; gap: 14px; min-width: 0; }
+.num { font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; display: grid; gap: 4px; align-content: start; }
+.tile .big { font-family: var(--f-display); font-size: 2.4rem; font-weight: 700; line-height: 1; }
+.tile .big.good { color: var(--good); } .tile .big.warn { color: var(--warn); }
+.tile .cap { color: var(--ink-2); font-size: .95rem; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; }
+.controls label { display: grid; gap: 4px; font-size: .8rem; color: var(--ink-3); font-family: var(--f-data); text-transform: uppercase; letter-spacing: .06em; }
+select { font: inherit; font-size: .95rem; text-transform: none; letter-spacing: 0; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; padding: 6px 8px; max-width: 100%; }
+select:focus-visible, button:focus-visible { outline: 2px solid var(--robust); outline-offset: 2px; }
+.mapgrid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; }
+@media (max-width: 820px) { .mapgrid { grid-template-columns: 1fr; } }
+svg { display: block; width: 100%; height: auto; }
+svg text { font-family: var(--f-body); fill: var(--ink-2); }
+.stats { display: grid; gap: 10px; align-content: start; }
+.stat { display: grid; grid-template-columns: 1fr auto; gap: 8px; border-bottom: 1px solid var(--grid); padding-bottom: 6px; font-size: .95rem; }
+.stat span:last-child { font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; color: var(--ink-2); }
+.legend i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: -1px; }
+.tablebox { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { font-family: var(--f-data); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); font-weight: 600; }
+td.r, th.r { text-align: right; font-family: var(--f-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.hl td { background: color-mix(in srgb, var(--robust) 9%, transparent); }
+.pill { display: inline-block; font-family: var(--f-data); font-size: .72rem; padding: 1px 7px; border-radius: 10px; border: 1px solid currentColor; }
+.pill.bad { color: var(--hit); } .pill.ok { color: var(--good); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.note { color: var(--ink-2); font-size: .95rem; }
+ul.limits { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: 75ch; color: var(--ink-2); }
+.tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); font-size: .82rem; padding: 6px 9px; border-radius: 4px; max-width: 260px; z-index: 20; }
+footer { color: var(--ink-3); font-size: .85rem; border-top: 1px solid var(--rule); padding-top: 14px; }
+a { color: var(--robust); }
+@media (prefers-reduced-motion: no-preference) { .mapsvg line, .mapsvg circle { transition: opacity .25s; } }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <div class="eyebrow">Türkiye · 81 il · 5 depo · 33 tarihî deprem (1939–2023) · gerçek karayolu</div>
+    <h1>Afet yardım depoları nereye kurulmalı?</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <section>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section>
+    <h2>Harita: depolar ve deprem anı</h2>
+    <p class="note">Bir yöntem ve bir deprem seç. Deprem bölgesindeki depolar kullanılamaz sayılır, her il en yakın sağlam depodan hizmet alır. İlin üstüne gelince hangi depodan, kaç km ve kaç saatte yardım aldığı görünür.</p>
+    <div class="panel">
+      <div class="controls">
+        <label for="selModel">Yöntem<select id="selModel"></select></label>
+        <label for="selScen">Durum<select id="selScen"></select></label>
+      </div>
+      <div class="mapgrid">
+        <div style="min-width:0">
+          <svg id="map" class="mapsvg" role="img" aria-label="Türkiye il haritası, depolar ve hizmet hatları"></svg>
+          <div class="legend">
+            <span><i style="background:var(--robust)"></i>Depo</span>
+            <span><i style="background:var(--hit)"></i>Deprem bölgesi</span>
+            <span><i style="background:var(--dot);border-radius:50%"></i>İl (büyüklük = nüfus)</span>
+            <span><i style="border:2px solid var(--hit);background:transparent"></i>Yıkılan depo</span>
+          </div>
+        </div>
+        <div class="stats" id="mapStats"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sekiz yöntem, aynı sınav</h2>
+    <p class="note">Her yöntem 5 depo seçiyor ve hepsi aynı 33 tarihî depremle sınanıyor. "Yük" = depremzedelerin sayısı × en yakın sağlam depoya yol (km), 33 depremin toplamı; klasik yönteme göre yüzde fark. Eksi daha iyi. <b>Geçmiş depremlerle eğitilen</b> satırlar bu depremleri önceden gördü, yani kendi sınavından not alıyor. <b>"Deprem her yerde olabilir"</b> satırları hiçbir gerçek depremi görmedi.</p>
+    <div class="tablebox"><table id="tblComp"></table></div>
+  </section>
+
+  <section>
+    <h2>Görmediği depremde ne oldu?</h2>
+    <p class="note" id="looNote"></p>
+    <div class="panel"><svg id="loo" role="img" aria-label="Her deprem için km farkı"></svg>
+      <div class="legend"><span><i style="background:var(--robust)"></i>Geçmişle eğitilen model daha yakın</span><span><i style="background:var(--pmed)"></i>Klasik yöntem daha yakın</span></div>
+    </div>
+    <div class="panel"><h3>Zaman kesme testi: 1998'de plan yapılsaydı</h3><p class="note" id="cutNote"></p><div class="tablebox"><table id="tblCut"></table></div></div>
+  </section>
+
+  <section>
+    <h2>Bedel–koruma dengesi</h2>
+    <p class="note">"Deprem her yerde olabilir" modelinde deprem ağırlığı 0'dan 1'e çıkarıldı. Yatay eksen normal gündeki kişi başı yol, dikey eksen 33 gerçek depremdeki yük (klasik yönteme göre). Sol alt köşe hem ucuz hem koruyucu demek; oraya ulaşan nokta yok.</p>
+    <div class="panel"><svg id="trade" role="img" aria-label="Normal gün mesafesi ile deprem yükü arasındaki denge"></svg>
+      <div class="legend"><span><i style="background:var(--robust)"></i>En kötü depreme göre</span><span><i style="background:var(--other)"></i>Ortalama depreme göre</span><span><i style="background:var(--pmed)"></i>Klasik yöntem</span></div>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="panel"><h3>Depo sayısı yerden daha önemli</h3><p class="note">Deprem bölgesinde en yakın sağlam depoya 6 saatten uzak kalan nüfus payı, depo sayısına göre.</p><svg id="depots" role="img" aria-label="Depo sayısına göre 6 saatten uzak kalan nüfus"></svg>
+      <div class="legend"><span><i style="background:var(--pmed)"></i>Klasik</span><span><i style="background:var(--robust)"></i>Deprem her yerde, en kötüye göre</span></div></div>
+    <div class="panel"><h3>Kararlılık: hangi iller tekrar seçiliyor?</h3><p class="note">Yapay deprem listesi 40 kez rastgele yeniden örneklendi; her seferinde 5 depo yeniden seçildi.</p><svg id="boot" role="img" aria-label="İllerin seçilme yüzdesi"></svg></div>
+  </section>
+
+  <section>
+    <h2>AFAD'ın bildirilen 27 deposu ile karşılaştırma</h2>
+    <p class="note">AFAD depo listesi resmî ve güncel bir kaynaktan değil, 2014–2019 haberlerinden derlendi. Kaba bir karşılaştırma olarak okunmalı. "Yük" sütunu 5 depolu klasik yönteme göre.</p>
+    <div class="tablebox"><table id="tblAfad"></table></div>
+  </section>
+
+  <section>
+    <h2>Duyarlılık</h2>
+    <div class="tablebox"><table id="tblSens"></table></div>
+  </section>
+
+  <section>
+    <h2>Bu çalışma neyi yapmaz</h2>
+    <ul class="limits">
+      <li>Her il tek bir nokta (il merkezi) olarak alındı. İlçe düzeyinde sonuç değişebilir.</li>
+      <li>Deprem etki alanı, fay kırığı uzunluğuna dayalı kaba bir kural (Wells ve Coppersmith 1994). Gerçek hasar haritası değil. 2023 depreminde 11 ilin 9'unu doğru buluyor; Diyarbakır ve Elazığ'ı kaçırıyor, Mersin, Kayseri ve Niğde'yi fazladan katıyor.</li>
+      <li>Depreme bağlı yol hasarı ve trafik modellenmedi; yol süreleri normal gün süreleri. Gerçek ulaşım süresi deprem bölgesinde daha uzun olur.</li>
+      <li>Depo kapasitesi, stok, araç filosu ve dağıtım rotası yok. Sadece "depo hangi ilde olsun" sorusu.</li>
+      <li>Yapay depremler her il merkezinde eşit olasılıkla varsayıldı. Bu bir deprem tehlike tahmini değil; tehlike haritasıyla ağırlıklandırmak bir sonraki adım.</li>
+      <li>AFAD listesi doğrulanmamış ikincil kaynaklardan. AFAD'ın gerçek performansı hakkında bir yargı değildir.</li>
+      <li>Sonuçlar karar desteği içindir. Gerçek bir yatırım kararı için AFAD verisi, ilçe düzeyi talep ve sahadaki uzman görüşü gerekir.</li>
+    </ul>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const D = /*DATA*/null;
+const $ = s => document.querySelector(s);
+const NS = "http://www.w3.org/2000/svg";
+const fmt = (x, d = 0) => (x == null || !isFinite(x)) ? "—" : x.toLocaleString("tr-TR", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = (x, d = 1) => (x == null || !isFinite(x)) ? "—" : (x > 0 ? "+" : x < 0 ? "−" : "") + "%" + fmt(Math.abs(x), d);
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const txt = (parent, attrs, s) => { const t = el("text", attrs, parent); t.textContent = s; return t; };
+const LABEL = {pmedian: "Klasik: ortalama yol en kısa", pcenter: "En uzak il en yakın", mclp: "250 km içi nüfus en çok",
+  v1_2023: "Sadece 2023'e göre ayarlı (eski sürüm)", hist_exp: "Geçmiş depremlerle eğitilen · ortalama", hist_worst: "Geçmiş depremlerle eğitilen · en kötü",
+  any_exp: "Deprem her yerde olabilir · ortalama", any_worst: "Deprem her yerde olabilir · en kötü", afad: "AFAD (haberlere göre, 27)", pm27: "Klasik (27)", any27: "Deprem her yerde · en kötü (27)"};
+const GROUP = {classic: "klasik", hindsight: "geriye dönük", history: "örneklem içi", anywhere: "örneklem dışı"};
+const tip = $("#tip");
+function showTip(ev, html) { tip.innerHTML = html; tip.hidden = false; tip.style.left = Math.min(ev.clientX + 14, innerWidth - 270) + "px"; tip.style.top = (ev.clientY + 14) + "px"; }
+function hideTip() { tip.hidden = true; }
+const hover = (node, html) => { node.addEventListener("mousemove", ev => showTip(ev, html)); node.addEventListener("mouseleave", hideTip); };
+
+const names = D.provinces.map(p => p.name), N = names.length, idx = n => names.indexOf(n);
+const M = Object.fromEntries(D.models.map(r => [r.key, r]));
+const PM = M.pmedian, AW = M.any_worst, HE = M.hist_exp;
+const looE = D.loo.summary.expected, looW = D.loo.summary.worst;
+
+// ---- header & tiles
+const normCost = 100 * (AW.normal_avg_km / PM.normal_avg_km - 1);
+$("#lede").textContent = `Klasik yöntem depoları normal güne göre yerleştiriyor. Geçmiş depremlere göre ayarlanan modeller kâğıt üstünde iyi görünüyor, ama görmedikleri depremde klasik yöntemi geçemiyor. Hiçbir gerçek depremi görmeden "deprem her yerde olabilir" diye kurulan model ise 33 gerçek depremde depremzedelere taşınan yükü ${pct(AW.hist.personkm_vs_pm_pct)} değiştiriyor; bedeli normal günde ${pct(normCost)} daha uzun yol.`;
+const tiles = [
+  ["Normal gün bedeli", pct(normCost), "warn", `kişi başı ortalama yol ${fmt(PM.normal_avg_km)} → ${fmt(AW.normal_avg_km)} km`],
+  ["Depremzedeye yük", pct(AW.hist.personkm_vs_pm_pct), AW.hist.personkm_vs_pm_pct < 0 ? "good" : "warn", "33 gerçek depremin toplamı; model bu depremlerin hiçbirini görmedi"],
+  ["6 saatten uzak kalan", `%${fmt(PM.hist.late_pct, 1)} → %${fmt(AW.hist.late_pct, 1)}`, AW.hist.late_pct < PM.hist.late_pct ? "good" : "warn", "deprem bölgesi nüfusunun en yakın sağlam depoya 6 saatten uzak kalan payı"],
+  ["Geçmişle eğitilen model", pct(looE.personkm_vs_pm_pct), looE.personkm_vs_pm_pct < 0 ? "good" : "warn", `görmediği depremlerde yük farkı (${looE.better} iyi, ${looE.equal} eşit, ${looE.worse} kötü)`],
+];
+$("#tiles").innerHTML = tiles.map(([h, b, c, cap]) => `<div class="tile"><div class="eyebrow">${h}</div><div class="big ${c} num">${b}</div><div class="cap">${cap}</div></div>`).join("");
+
+// ---- map
+const LON0 = 25.6, LON1 = 45.0, LAT0 = 35.7, LAT1 = 42.3, K = Math.cos(39 * Math.PI / 180), W = 900;
+const SX = (W - 40) / ((LON1 - LON0) * K), H = Math.round((LAT1 - LAT0) * SX + 30);
+const xy = i => [20 + (D.provinces[i].lon - LON0) * K * SX, 15 + (LAT1 - D.provinces[i].lat) * SX];
+const map = $("#map"); map.setAttribute("viewBox", `0 0 ${W} ${H}`);
+const gLines = el("g", {}, map), gDots = el("g", {}, map), gDep = el("g", {}, map);
+const maxPop = Math.max(...D.provinces.map(p => p.pop));
+const OFFICIAL_2023 = ["Kahramanmaraş","Hatay","Adıyaman","Malatya","Gaziantep","Osmaniye","Kilis","Diyarbakır","Şanlıurfa","Adana","Elazığ"];
+const scenList = [{name: "normal", label: "Normal gün (deprem yok)", affected: []},
+  {name: "2023-official", label: "6 Şubat 2023 · resmî 11 il", affected: OFFICIAL_2023},
+  ...D.scenarios.slice().sort((a, b) => b.year - a.year || b.mag - a.mag).map(s => ({name: s.name, label: `${s.year} ${s.name.split("-").slice(1).join(" ")} (M${s.mag})`, affected: s.affected, deaths: s.deaths}))];
+const mapModels = [...D.models, ...D.afad];
+$("#selModel").innerHTML = mapModels.map(m => `<option value="${m.key}" ${m.key === "any_worst" ? "selected" : ""}>${LABEL[m.key] || m.label}</option>`).join("");
+$("#selScen").innerHTML = scenList.map((s, k) => `<option value="${k}" ${s.name === "2023-official" ? "selected" : ""}>${s.label}</option>`).join("");
+const dist = (i, j) => D.road_km[j][i], hrs = (i, j) => D.road_h[j][i];
+
+function drawMap() {
+  const m = mapModels.find(r => r.key === $("#selModel").value), s = scenList[+$("#selScen").value];
+  const depots = m.depots.map(idx), aff = new Set(s.affected.map(idx)), alive = depots.filter(j => !aff.has(j));
+  gLines.innerHTML = gDots.innerHTML = gDep.innerHTML = "";
+  let sumP = 0, sumPD = 0, maxH = 0, popAff = 0, popLate = 0, affPD = 0;
+  const assign = [];
+  for (let i = 0; i < N; i++) {
+    let best = -1, bd = Infinity;
+    for (const j of alive) if (dist(i, j) < bd) { bd = dist(i, j); best = j; }
+    assign.push(best);
+    const p = D.provinces[i].pop;
+    sumP += p; sumPD += p * bd;
+    if (best >= 0) {
+      maxH = Math.max(maxH, hrs(i, best));
+      if (aff.has(i)) { popAff += p; affPD += p * bd; if (hrs(i, best) > D.meta.hours_threshold) popLate += p; }
+      const [x1, y1] = xy(i), [x2, y2] = xy(best);
+      el("line", {x1, y1, x2, y2, stroke: aff.has(i) ? "var(--hit)" : "var(--dot)", "stroke-width": aff.has(i) ? 1.4 : .8, "stroke-opacity": aff.has(i) ? .85 : .45}, gLines);
+    }
+  }
+  for (let i = 0; i < N; i++) {
+    const [x, y] = xy(i), r = 2.5 + 11 * Math.sqrt(D.provinces[i].pop / maxPop), j = assign[i];
+    const c = el("circle", {cx: x, cy: y, r, fill: aff.has(i) ? "var(--hit)" : "var(--dot)", "fill-opacity": aff.has(i) ? .75 : .45, stroke: "var(--surface)", "stroke-width": 1}, gDots);
+    hover(c, `<b>${names[i]}</b><br>Nüfus ${fmt(D.provinces[i].pop)}<br>${j >= 0 ? `Depo: ${names[j]} · ${fmt(dist(i, j))} km · ${fmt(hrs(i, j), 1)} sa` : "Sağlam depo yok"}`);
+  }
+  const small = depots.length > 8;
+  for (const j of depots) {
+    const [x, y] = xy(j), lost = aff.has(j), z = small ? 5 : 7;
+    el("rect", {x: x - z, y: y - z, width: 2 * z, height: 2 * z, rx: 2, fill: lost ? "var(--surface)" : "var(--robust)", stroke: lost ? "var(--hit)" : "var(--surface)", "stroke-width": 2}, gDep);
+    if (lost) el("line", {x1: x - z, y1: y - z, x2: x + z, y2: y + z, stroke: "var(--hit)", "stroke-width": 2}, gDep);
+    if (!small) { const t = txt(gDep, {x: x + 10, y: y - 8, "font-size": 13, "font-weight": 600}, names[j]); t.style.fill = "var(--ink)"; }
+  }
+  $("#mapStats").innerHTML = [
+    ["Yıkılan depo", `${depots.length - alive.length} / ${depots.length}`],
+    ["Kişi başı ortalama yol (Türkiye)", `${fmt(sumPD / sumP)} km`],
+    ["En uzak il (sürüş)", `${fmt(maxH, 1)} sa`],
+    ...(aff.size ? [["Deprem bölgesi nüfusu", fmt(popAff)], ["Depremzedeye ortalama yol", `${fmt(affPD / popAff)} km`], ["6 saatten uzak kalan", `${fmt(popLate)} (%${fmt(100 * popLate / popAff, 1)})`]] : []),
+    ...(s.deaths ? [["Tarihte can kaybı", fmt(s.deaths)]] : []),
+  ].map(([a, b]) => `<div class="stat"><span>${a}</span><span>${b}</span></div>`).join("") +
+  `<p class="note" style="font-size:.85rem">Depolar: ${depots.map(j => names[j]).join(", ")}.</p>`;
+}
+$("#selModel").addEventListener("change", drawMap); $("#selScen").addEventListener("change", drawMap); drawMap();
+
+// ---- comparison table
+$("#tblComp").innerHTML = `<thead><tr><th>Yöntem</th><th>Sınav</th><th>Depolar</th><th class="r">Normal gün km</th><th class="r">Yük</th><th class="r">Büyük depremler (M≥7,4)</th><th class="r">6 sa+ kalan</th><th class="r">Depo kaybı olan deprem</th><th class="r">2023: yıkılan depo</th><th class="r">2023: en uzak sa</th></tr></thead><tbody>` +
+  D.models.map(r => `<tr class="${r.key === "any_worst" ? "hl" : ""}"><td>${LABEL[r.key]}</td><td>${GROUP[r.group]}</td><td>${r.depots.join(", ")}</td><td class="r">${fmt(r.normal_avg_km)}</td><td class="r">${pct(r.hist.personkm_vs_pm_pct)}</td><td class="r">${pct(r.hist.big_vs_pm_pct)}</td><td class="r">%${fmt(r.hist.late_pct, 1)}</td><td class="r">${r.hist.events_with_loss}</td><td class="r"><span class="pill ${r.q2023.lost ? "bad" : "ok"}">${r.q2023.lost}</span></td><td class="r">${fmt(r.q2023.max_h, 1)}</td></tr>`).join("") + "</tbody>";
+
+// ---- helpers
+function frame(svg, w, h, m) { svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = ""; return {w, h, m, iw: w - m.l - m.r, ih: h - m.t - m.b}; }
+function ticks(a, b, n = 5) { const raw = (b - a) / n, st = Math.pow(10, Math.floor(Math.log10(raw))); const s = [1, 2, 2.5, 5, 10].map(k => k * st).find(k => k >= raw); const out = []; for (let v = Math.ceil(a / s) * s; v <= b + 1e-9; v += s) out.push(+v.toFixed(6)); return out; }
+
+// ---- leave-one-out bars (history-trained, expected): km difference on the unseen event
+(() => {
+  const rows = D.loo.rows.filter(r => r.criterion === "expected").sort((a, b) => a.year - b.year);
+  $("#looNote").textContent = `Her deprem sırayla modelden saklandı; model kalan ${rows.length - 1} depremle depo seçti, sonra saklanan depremde klasik yöntemle karşılaştırıldı. Ortalamaya göre eğitilen: ${looE.better} depremde daha yakın, ${looE.equal} eşit, ${looE.worse} daha uzak; toplam yük ${pct(looE.personkm_vs_pm_pct)}. En kötüye göre eğitilen: ${looW.better} / ${looW.equal} / ${looW.worse}; toplam yük ${pct(looW.personkm_vs_pm_pct)}. Geçmiş, bir sonraki depremin yerini söylemiyor.`;
+  const f = frame($("#loo"), 860, 400, {l: 56, r: 12, t: 14, b: 112}), svg = $("#loo");
+  const v = rows.map(r => r.robust_aff_km - r.pm_aff_km), lo = Math.min(0, ...v), hi = Math.max(0, ...v);
+  const tk = ticks(lo, hi), y0 = Math.min(lo, tk[0]), y1 = Math.max(hi, tk[tk.length - 1]);
+  const Y = x => f.m.t + f.ih - (x - y0) / (y1 - y0) * f.ih, bw = f.iw / rows.length;
+  for (const t of tk) { el("line", {x1: f.m.l, x2: f.w - f.m.r, y1: Y(t), y2: Y(t), stroke: t === 0 ? "var(--ink-3)" : "var(--grid)"}, svg); txt(svg, {x: f.m.l - 6, y: Y(t) + 4, "text-anchor": "end", "font-size": 11}, `${t > 0 ? "+" : ""}${t} km`); }
+  rows.forEach((r, k) => {
+    const x = f.m.l + k * bw + 1, d = v[k], top = Math.min(Y(d), Y(0)), h = Math.max(1, Math.abs(Y(d) - Y(0)));
+    const b = el("rect", {x, y: top, width: Math.max(1, bw - 2), height: h, rx: 2, fill: d <= 0 ? "var(--robust)" : "var(--pmed)"}, svg);
+    hover(b, `<b>${r.event}</b> (M${r.mag})<br>Geçmişle eğitilen: ${fmt(r.robust_aff_km)} km<br>Klasik: ${fmt(r.pm_aff_km)} km<br>Yıkılan depo: ${r.robust_lost} / ${r.pm_lost}`);
+    const lx = x + bw / 2 - 1, ly = f.h - f.m.b + 8;
+    txt(svg, {x: lx, y: ly, "font-size": 10, "text-anchor": "end", transform: `rotate(-60 ${lx} ${ly})`}, r.event.replace(/^(\d{4})-/, "$1 "));
+  });
+  const yl = f.m.t + f.ih / 2; txt(svg, {x: 12, y: yl, "text-anchor": "middle", "font-size": 12, transform: `rotate(-90 12 ${yl})`}, "depremzedeye yol farkı (km)");
+})();
+
+// ---- cut-off test
+(() => {
+  const c = D.cutoff;
+  $("#cutNote").textContent = `Sadece 1939–1998 arasındaki ${c.n_train} depremle plan yapıldı (${c.depots.join(", ")}), sonra 1999–2023 depremlerinde denendi. Toplam yük, klasik yönteme göre: geçmişle eğitilen ${pct(c.hist1998_vs_pm_pct)}, deprem her yerde olabilir ${pct(c.anywhere_vs_pm_pct)}.`;
+  $("#tblCut").innerHTML = `<thead><tr><th>Sonraki deprem</th><th class="r">1998 planı km</th><th class="r">Her yerde planı km</th><th class="r">Klasik km</th><th class="r">Yıkılan depo (1998 / her yer / klasik)</th></tr></thead><tbody>` +
+    c.rows.map(r => `<tr><td>${r.event}</td><td class="r">${fmt(r.hist1998_aff_km)}</td><td class="r">${fmt(r.anywhere_aff_km)}</td><td class="r">${fmt(r.pm_aff_km)}</td><td class="r">${r.hist1998_lost} / ${r.anywhere_lost} / ${r.pm_lost}</td></tr>`).join("") + "</tbody>";
+})();
+
+// ---- frontier
+(() => {
+  const svg = $("#trade"), f = frame(svg, 860, 380, {l: 64, r: 28, t: 18, b: 50});
+  const pts = D.frontier, xs = [...pts.map(p => p.normal_avg_km), PM.normal_avg_km], ys = [...pts.map(p => p.personkm_vs_pm_pct), 0];
+  const xt = ticks(Math.min(...xs), Math.max(...xs)), yt = ticks(Math.min(...ys), Math.max(...ys));
+  const x0 = Math.min(xt[0], ...xs), x1 = Math.max(xt[xt.length - 1], ...xs), y0 = Math.min(yt[0], ...ys), y1 = Math.max(yt[yt.length - 1], ...ys);
+  const X = v => f.m.l + (v - x0) / (x1 - x0) * f.iw, Y = v => f.m.t + f.ih - (v - y0) / (y1 - y0) * f.ih;
+  for (const t of yt) { el("line", {x1: f.m.l, x2: f.w - f.m.r, y1: Y(t), y2: Y(t), stroke: t === 0 ? "var(--ink-3)" : "var(--grid)"}, svg); txt(svg, {x: f.m.l - 8, y: Y(t) + 4, "text-anchor": "end", "font-size": 12}, `${t > 0 ? "+" : ""}${t}%`); }
+  for (const t of xt) txt(svg, {x: X(t), y: f.h - f.m.b + 18, "text-anchor": "middle", "font-size": 12}, t);
+  txt(svg, {x: f.m.l + f.iw / 2, y: f.h - 8, "text-anchor": "middle", "font-size": 13}, "Normal gün: kişi başı ortalama yol (km) →");
+  const yl = f.m.t + f.ih / 2; txt(svg, {x: 14, y: yl, "text-anchor": "middle", "font-size": 13, transform: `rotate(-90 14 ${yl})`}, "← daha iyi · depremzedeye yük");
+  for (const [crit, col] of [["expected", "var(--other)"], ["worst", "var(--robust)"]]) {
+    const s = pts.filter(p => p.criterion === crit).sort((a, b) => a.alpha - b.alpha);
+    el("polyline", {points: s.map(p => `${X(p.normal_avg_km)},${Y(p.personkm_vs_pm_pct)}`).join(" "), fill: "none", stroke: col, "stroke-width": 2, "stroke-opacity": .7}, svg);
+    s.forEach(p => {
+      const sel = crit === "worst" && Math.abs(p.alpha - D.meta.alpha) < 1e-6;
+      const c = el("circle", {cx: X(p.normal_avg_km), cy: Y(p.personkm_vs_pm_pct), r: sel ? 7 : 5, fill: sel ? col : "var(--surface)", stroke: col, "stroke-width": 2}, svg);
+      hover(c, `${crit === "worst" ? "En kötü depreme göre" : "Ortalama depreme göre"} · ağırlık ${fmt(p.alpha, 1)}<br>${p.depots}<br>Normal ${fmt(p.normal_avg_km)} km · Yük ${pct(p.personkm_vs_pm_pct)} · 6 sa+ %${fmt(p.late_pct, 1)}`);
+      if (sel) { const t = txt(svg, {x: X(p.normal_avg_km) + 10, y: Y(p.personkm_vs_pm_pct) - 9, "font-size": 12}, "seçilen: ağırlık 0,5"); t.style.fill = "var(--ink)"; }
+    });
+  }
+  const pm = el("rect", {x: X(PM.normal_avg_km) - 6, y: Y(0) - 6, width: 12, height: 12, rx: 2, fill: "var(--pmed)"}, svg);
+  hover(pm, `Klasik yöntem<br>${PM.depots.join(", ")}<br>Normal ${fmt(PM.normal_avg_km)} km`);
+})();
+
+// ---- depots vs late share
+(() => {
+  const svg = $("#depots"), f = frame(svg, 420, 280, {l: 46, r: 14, t: 12, b: 38});
+  const S = k => D.sensitivity.filter(r => r.kind === k).sort((a, b) => a.value - b.value);
+  const series = [["depots: p-median", "var(--pmed)"], ["depots: quake-anywhere worst", "var(--robust)"]].map(([k, c]) => [S(k), c]);
+  const all = series.flatMap(([s]) => s), ymax = Math.max(...all.map(r => r.late_pct)), yt = ticks(0, ymax, 4), y1 = Math.max(ymax, yt[yt.length - 1]);
+  const X = v => f.m.l + (v - 3) / 7 * f.iw, Y = v => f.m.t + f.ih - v / y1 * f.ih;
+  for (const t of yt) { el("line", {x1: f.m.l, x2: f.w - f.m.r, y1: Y(t), y2: Y(t), stroke: "var(--grid)"}, svg); txt(svg, {x: f.m.l - 6, y: Y(t) + 4, "text-anchor": "end", "font-size": 11}, `%${t}`); }
+  for (let p = 3; p <= 10; p++) txt(svg, {x: X(p), y: f.h - f.m.b + 16, "text-anchor": "middle", "font-size": 11}, p);
+  txt(svg, {x: f.m.l + f.iw / 2, y: f.h - 4, "text-anchor": "middle", "font-size": 12}, "depo sayısı");
+  for (const [s, col] of series) {
+    el("polyline", {points: s.map(r => `${X(r.value)},${Y(r.late_pct)}`).join(" "), fill: "none", stroke: col, "stroke-width": 2}, svg);
+    s.forEach(r => hover(el("circle", {cx: X(r.value), cy: Y(r.late_pct), r: 4.5, fill: col, stroke: "var(--surface)", "stroke-width": 2}, svg), `${r.value} depo: ${r.depots}<br>6 sa+ kalan %${fmt(r.late_pct, 1)} · normal ${fmt(r.normal_avg_km)} km`));
+  }
+})();
+
+// ---- bootstrap bars
+(() => {
+  const rows = D.bootstrap.rows.slice(0, 12), svg = $("#boot"), rh = 22;
+  const f = frame(svg, 420, rows.length * rh + 30, {l: 120, r: 46, t: 6, b: 24});
+  const X = v => f.m.l + v / 100 * f.iw;
+  for (const t of [0, 50, 100]) { el("line", {x1: X(t), x2: X(t), y1: f.m.t, y2: f.h - f.m.b, stroke: "var(--grid)"}, svg); txt(svg, {x: X(t), y: f.h - 6, "text-anchor": "middle", "font-size": 11}, `%${t}`); }
+  rows.forEach((r, k) => {
+    const y = f.m.t + k * rh + 4;
+    txt(svg, {x: f.m.l - 8, y: y + 11, "text-anchor": "end", "font-size": 12}, r.province);
+    el("rect", {x: f.m.l, y, width: Math.max(2, X(r.selected_pct) - f.m.l), height: rh - 8, rx: 2, fill: "var(--robust)"}, svg);
+    txt(svg, {x: X(r.selected_pct) + 6, y: y + 11, "font-size": 11}, `%${fmt(r.selected_pct)}`);
+  });
+})();
+
+// ---- AFAD table
+$("#tblAfad").innerHTML = `<thead><tr><th>Ağ</th><th class="r">Normal gün km</th><th class="r">En uzak il sa</th><th class="r">Yük</th><th class="r">6 sa+ kalan</th><th class="r">Depo kaybı olan deprem</th><th class="r">2023: yıkılan depo</th></tr></thead><tbody>` +
+  D.afad.map(r => `<tr><td>${LABEL[r.key]}</td><td class="r">${fmt(r.normal_avg_km)}</td><td class="r">${fmt(r.normal_max_h, 1)}</td><td class="r">${pct(r.hist.personkm_vs_pm_pct)}</td><td class="r">%${fmt(r.hist.late_pct, 1)}</td><td class="r">${r.hist.events_with_loss}</td><td class="r">${r.q2023.lost}</td></tr>`).join("") + "</tbody>";
+
+// ---- sensitivity
+(() => {
+  const KIND = {"synthetic magnitude": "Yapay deprem büyüklüğü", "footprint factor": "Etki alanı çarpanı", "depots: p-median": "Depo sayısı · klasik", "depots: quake-anywhere worst": "Depo sayısı · her yerde, en kötü"};
+  $("#tblSens").innerHTML = `<thead><tr><th>Değişen</th><th class="r">Değer</th><th>Seçilen depolar</th><th class="r">Normal gün km</th><th class="r">Yük</th><th class="r">6 sa+ kalan</th></tr></thead><tbody>` +
+    D.sensitivity.map(r => `<tr><td>${KIND[r.kind] || r.kind}</td><td class="r">${fmt(r.value, r.kind.startsWith("depots") ? 0 : 1)}</td><td>${r.depots}</td><td class="r">${fmt(r.normal_avg_km)}</td><td class="r">${pct(r.personkm_vs_pm_pct)}</td><td class="r">%${fmt(r.late_pct, 1)}</td></tr>`).join("") + "</tbody>";
+})();
+
+$("#foot").innerHTML = `Veri: TÜİK ADNKS 2025 il nüfusları (toplam ${fmt(D.meta.population_total)}); karayolu mesafe ve süreleri OSRM / OpenStreetMap; deprem kataloğu Wikipedia "List of earthquakes in Turkey" (M ≥ 6,5); etki alanı Wells ve Coppersmith (1994). Model: senaryolu p-medyan, HiGHS ile kesin çözüm ve Teitz–Bart yer değiştirme yöntemi (küçük örneklerde tüm olasılıkların denenmesiyle doğrulandı). Kaynakça: <span class="num">docs/literature.md</span>.`;
+</script>

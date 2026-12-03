@@ -1,0 +1,4376 @@
+{
+ "meta": {
+  "p": 5,
+  "alpha": 0.5,
+  "surge": 3.0,
+  "k_footprint": 1.3,
+  "syn_mag": 7.0,
+  "big_mag": 7.4,
+  "radius_km": 250,
+  "hours_threshold": 6.0,
+  "n_hist": 33,
+  "n_syn": 81,
+  "population_total": 86092168,
+  "population_year": 2025,
+  "distance": "OSRM road network (OpenStreetMap)",
+  "runtime_s": 937
+ },
+ "provinces": [
+  {
+   "name": "Adana",
+   "lat": 37.0,
+   "lon": 35.32,
+   "pop": 2283609
+  },
+  {
+   "name": "Adıyaman",
+   "lat": 37.76,
+   "lon": 38.28,
+   "pop": 617821
+  },
+  {
+   "name": "Afyonkarahisar",
+   "lat": 38.76,
+   "lon": 30.54,
+   "pop": 751808
+  },
+  {
+   "name": "Ağrı",
+   "lat": 39.72,
+   "lon": 43.05,
+   "pop": 491489
+  },
+  {
+   "name": "Amasya",
+   "lat": 40.65,
+   "lon": 35.83,
+   "pop": 342242
+  },
+  {
+   "name": "Ankara",
+   "lat": 39.93,
+   "lon": 32.86,
+   "pop": 5910320
+  },
+  {
+   "name": "Antalya",
+   "lat": 36.89,
+   "lon": 30.71,
+   "pop": 2777677
+  },
+  {
+   "name": "Artvin",
+   "lat": 41.18,
+   "lon": 41.82,
+   "pop": 167531
+  },
+  {
+   "name": "Aydın",
+   "lat": 37.85,
+   "lon": 27.85,
+   "pop": 1172107
+  },
+  {
+   "name": "Balıkesir",
+   "lat": 39.65,
+   "lon": 27.89,
+   "pop": 1284517
+  },
+  {
+   "name": "Bilecik",
+   "lat": 40.14,
+   "lon": 29.98,
+   "pop": 228995
+  },
+  {
+   "name": "Bingöl",
+   "lat": 38.88,
+   "lon": 40.5,
+   "pop": 282299
+  },
+  {
+   "name": "Bitlis",
+   "lat": 38.4,
+   "lon": 42.11,
+   "pop": 360423
+  },
+  {
+   "name": "Bolu",
+   "lat": 40.74,
+   "lon": 31.61,
+   "pop": 327173
+  },
+  {
+   "name": "Burdur",
+   "lat": 37.72,
+   "lon": 30.29,
+   "pop": 277226
+  },
+  {
+   "name": "Bursa",
+   "lat": 40.18,
+   "lon": 29.06,
+   "pop": 3263011
+  },
+  {
+   "name": "Çanakkale",
+   "lat": 40.15,
+   "lon": 26.41,
+   "pop": 573976
+  },
+  {
+   "name": "Çankırı",
+   "lat": 40.6,
+   "lon": 33.62,
+   "pop": 200549
+  },
+  {
+   "name": "Çorum",
+   "lat": 40.55,
+   "lon": 34.95,
+   "pop": 519590
+  },
+  {
+   "name": "Denizli",
+   "lat": 37.78,
+   "lon": 29.09,
+   "pop": 1060975
+  },
+  {
+   "name": "Diyarbakır",
+   "lat": 37.91,
+   "lon": 40.24,
+   "pop": 1852356
+  },
+  {
+   "name": "Edirne",
+   "lat": 41.68,
+   "lon": 26.56,
+   "pop": 422438
+  },
+  {
+   "name": "Elazığ",
+   "lat": 38.67,
+   "lon": 39.22,
+   "pop": 605678
+  },
+  {
+   "name": "Erzincan",
+   "lat": 39.75,
+   "lon": 39.49,
+   "pop": 239625
+  },
+  {
+   "name": "Erzurum",
+   "lat": 39.9,
+   "lon": 41.27,
+   "pop": 736877
+  },
+  {
+   "name": "Eskişehir",
+   "lat": 39.78,
+   "lon": 30.52,
+   "pop": 927956
+  },
+  {
+   "name": "Gaziantep",
+   "lat": 37.07,
+   "lon": 37.38,
+   "pop": 2222415
+  },
+  {
+   "name": "Giresun",
+   "lat": 40.91,
+   "lon": 38.39,
+   "pop": 455074
+  },
+  {
+   "name": "Gümüşhane",
+   "lat": 40.46,
+   "lon": 39.48,
+   "pop": 138807
+  },
+  {
+   "name": "Hakkari",
+   "lat": 37.58,
+   "lon": 43.74,
+   "pop": 279681
+  },
+  {
+   "name": "Hatay",
+   "lat": 36.2,
+   "lon": 36.16,
+   "pop": 1577531
+  },
+  {
+   "name": "Isparta",
+   "lat": 37.76,
+   "lon": 30.55,
+   "pop": 445303
+  },
+  {
+   "name": "Mersin",
+   "lat": 36.81,
+   "lon": 34.64,
+   "pop": 1956428
+  },
+  {
+   "name": "İstanbul",
+   "lat": 41.01,
+   "lon": 28.98,
+   "pop": 15754053
+  },
+  {
+   "name": "İzmir",
+   "lat": 38.42,
+   "lon": 27.14,
+   "pop": 4504185
+  },
+  {
+   "name": "Kars",
+   "lat": 40.61,
+   "lon": 43.1,
+   "pop": 268991
+  },
+  {
+   "name": "Kastamonu",
+   "lat": 41.38,
+   "lon": 33.78,
+   "pop": 379934
+  },
+  {
+   "name": "Kayseri",
+   "lat": 38.73,
+   "lon": 35.49,
+   "pop": 1458991
+  },
+  {
+   "name": "Kırklareli",
+   "lat": 41.73,
+   "lon": 27.22,
+   "pop": 379595
+  },
+  {
+   "name": "Kırşehir",
+   "lat": 39.15,
+   "lon": 34.16,
+   "pop": 242777
+  },
+  {
+   "name": "Kocaeli",
+   "lat": 40.77,
+   "lon": 29.92,
+   "pop": 2161171
+  },
+  {
+   "name": "Konya",
+   "lat": 37.87,
+   "lon": 32.48,
+   "pop": 2343409
+  },
+  {
+   "name": "Kütahya",
+   "lat": 39.42,
+   "lon": 29.98,
+   "pop": 570478
+  },
+  {
+   "name": "Malatya",
+   "lat": 38.35,
+   "lon": 38.31,
+   "pop": 755854
+  },
+  {
+   "name": "Manisa",
+   "lat": 38.61,
+   "lon": 27.43,
+   "pop": 1477756
+  },
+  {
+   "name": "Kahramanmaraş",
+   "lat": 37.58,
+   "lon": 36.94,
+   "pop": 1146278
+  },
+  {
+   "name": "Mardin",
+   "lat": 37.31,
+   "lon": 40.74,
+   "pop": 903576
+  },
+  {
+   "name": "Muğla",
+   "lat": 37.22,
+   "lon": 28.36,
+   "pop": 1099547
+  },
+  {
+   "name": "Muş",
+   "lat": 38.74,
+   "lon": 41.49,
+   "pop": 389127
+  },
+  {
+   "name": "Nevşehir",
+   "lat": 38.62,
+   "lon": 34.71,
+   "pop": 320150
+  },
+  {
+   "name": "Niğde",
+   "lat": 37.97,
+   "lon": 34.68,
+   "pop": 374492
+  },
+  {
+   "name": "Ordu",
+   "lat": 40.98,
+   "lon": 37.88,
+   "pop": 768087
+  },
+  {
+   "name": "Rize",
+   "lat": 41.02,
+   "lon": 40.52,
+   "pop": 346947
+  },
+  {
+   "name": "Sakarya",
+   "lat": 40.69,
+   "lon": 30.44,
+   "pop": 1123693
+  },
+  {
+   "name": "Samsun",
+   "lat": 41.29,
+   "lon": 36.33,
+   "pop": 1392403
+  },
+  {
+   "name": "Siirt",
+   "lat": 37.93,
+   "lon": 41.94,
+   "pop": 332369
+  },
+  {
+   "name": "Sinop",
+   "lat": 42.03,
+   "lon": 35.15,
+   "pop": 225848
+  },
+  {
+   "name": "Sivas",
+   "lat": 39.75,
+   "lon": 37.02,
+   "pop": 631401
+  },
+  {
+   "name": "Tekirdağ",
+   "lat": 40.98,
+   "lon": 27.51,
+   "pop": 1208441
+  },
+  {
+   "name": "Tokat",
+   "lat": 40.31,
+   "lon": 36.55,
+   "pop": 614141
+  },
+  {
+   "name": "Trabzon",
+   "lat": 41.0,
+   "lon": 39.72,
+   "pop": 823323
+  },
+  {
+   "name": "Tunceli",
+   "lat": 39.11,
+   "lon": 39.55,
+   "pop": 85083
+  },
+  {
+   "name": "Şanlıurfa",
+   "lat": 37.16,
+   "lon": 38.79,
+   "pop": 2265800
+  },
+  {
+   "name": "Uşak",
+   "lat": 38.68,
+   "lon": 29.41,
+   "pop": 374405
+  },
+  {
+   "name": "Van",
+   "lat": 38.49,
+   "lon": 43.38,
+   "pop": 1112013
+  },
+  {
+   "name": "Yozgat",
+   "lat": 39.82,
+   "lon": 34.81,
+   "pop": 413208
+  },
+  {
+   "name": "Zonguldak",
+   "lat": 41.45,
+   "lon": 31.79,
+   "pop": 585203
+  },
+  {
+   "name": "Aksaray",
+   "lat": 38.37,
+   "lon": 34.03,
+   "pop": 441136
+  },
+  {
+   "name": "Bayburt",
+   "lat": 40.26,
+   "lon": 40.23,
+   "pop": 82836
+  },
+  {
+   "name": "Karaman",
+   "lat": 37.18,
+   "lon": 33.22,
+   "pop": 262355
+  },
+  {
+   "name": "Kırıkkale",
+   "lat": 39.85,
+   "lon": 33.51,
+   "pop": 282830
+  },
+  {
+   "name": "Batman",
+   "lat": 37.88,
+   "lon": 41.13,
+   "pop": 662626
+  },
+  {
+   "name": "Şırnak",
+   "lat": 37.52,
+   "lon": 42.46,
+   "pop": 573666
+  },
+  {
+   "name": "Bartın",
+   "lat": 41.64,
+   "lon": 32.34,
+   "pop": 206663
+  },
+  {
+   "name": "Ardahan",
+   "lat": 41.11,
+   "lon": 42.7,
+   "pop": 90392
+  },
+  {
+   "name": "Iğdır",
+   "lat": 39.92,
+   "lon": 44.05,
+   "pop": 205071
+  },
+  {
+   "name": "Yalova",
+   "lat": 40.65,
+   "lon": 29.27,
+   "pop": 311635
+  },
+  {
+   "name": "Karabük",
+   "lat": 41.2,
+   "lon": 32.62,
+   "pop": 249614
+  },
+  {
+   "name": "Kilis",
+   "lat": 36.72,
+   "lon": 37.12,
+   "pop": 157363
+  },
+  {
+   "name": "Osmaniye",
+   "lat": 37.07,
+   "lon": 36.25,
+   "pop": 564123
+  },
+  {
+   "name": "Düzce",
+   "lat": 40.84,
+   "lon": 31.16,
+   "pop": 415622
+  }
+ ],
+ "scenarios": [
+  {
+   "name": "1939-dikili",
+   "year": 1939,
+   "mag": 6.6,
+   "affected": [
+    "Manisa"
+   ],
+   "deaths": 60.0
+  },
+  {
+   "name": "1939-erzincan",
+   "year": 1939,
+   "mag": 7.8,
+   "affected": [
+    "Bingöl",
+    "Diyarbakır",
+    "Elazığ",
+    "Erzincan",
+    "Erzurum",
+    "Giresun",
+    "Gümüşhane",
+    "Malatya",
+    "Muş",
+    "Ordu",
+    "Rize",
+    "Trabzon",
+    "Tunceli",
+    "Bayburt"
+   ],
+   "deaths": 32700.0
+  },
+  {
+   "name": "1942-niksar-erbaa",
+   "year": 1942,
+   "mag": 7.0,
+   "affected": [
+    "Samsun"
+   ],
+   "deaths": 3000.0
+  },
+  {
+   "name": "1943-adapazari-hendek",
+   "year": 1943,
+   "mag": 6.6,
+   "affected": [
+    "Sakarya"
+   ],
+   "deaths": 336.0
+  },
+  {
+   "name": "1943-tosya-ladik",
+   "year": 1943,
+   "mag": 7.5,
+   "affected": [
+    "Ankara",
+    "Çankırı",
+    "Çorum",
+    "Kastamonu",
+    "Kırıkkale",
+    "Karabük"
+   ],
+   "deaths": 2824.0
+  },
+  {
+   "name": "1944-bolu-gerede",
+   "year": 1944,
+   "mag": 7.5,
+   "affected": [
+    "Ankara",
+    "Bolu",
+    "Çankırı",
+    "Zonguldak",
+    "Bartın",
+    "Karabük",
+    "Düzce"
+   ],
+   "deaths": 3959.0
+  },
+  {
+   "name": "1944-edremit",
+   "year": 1944,
+   "mag": 6.8,
+   "affected": [
+    "Çanakkale"
+   ],
+   "deaths": 30.0
+  },
+  {
+   "name": "1949-karliova",
+   "year": 1949,
+   "mag": 6.8,
+   "affected": [
+    "Erzurum"
+   ],
+   "deaths": 450.0
+  },
+  {
+   "name": "1951-kursunlu",
+   "year": 1951,
+   "mag": 6.9,
+   "affected": [
+    "Karabük"
+   ],
+   "deaths": 50.0
+  },
+  {
+   "name": "1953-yenice-gonen",
+   "year": 1953,
+   "mag": 7.2,
+   "affected": [
+    "Balıkesir"
+   ],
+   "deaths": 265.0
+  },
+  {
+   "name": "1955-soke",
+   "year": 1955,
+   "mag": 6.8,
+   "affected": [
+    "Aydın"
+   ],
+   "deaths": 23.0
+  },
+  {
+   "name": "1957-fethiye",
+   "year": 1957,
+   "mag": 7.1,
+   "affected": [
+    "Muğla"
+   ],
+   "deaths": 67.0
+  },
+  {
+   "name": "1957-abant",
+   "year": 1957,
+   "mag": 7.1,
+   "affected": [
+    "Bolu",
+    "Sakarya",
+    "Düzce"
+   ],
+   "deaths": 52.0
+  },
+  {
+   "name": "1964-manyas",
+   "year": 1964,
+   "mag": 7.0,
+   "affected": [
+    "Balıkesir"
+   ],
+   "deaths": 23.0
+  },
+  {
+   "name": "1966-varto",
+   "year": 1966,
+   "mag": 6.8,
+   "affected": [
+    "Muş"
+   ],
+   "deaths": 2394.0
+  },
+  {
+   "name": "1967-mudurnu",
+   "year": 1967,
+   "mag": 7.2,
+   "affected": [
+    "Bolu",
+    "Kocaeli",
+    "Sakarya",
+    "Düzce"
+   ],
+   "deaths": 89.0
+  },
+  {
+   "name": "1968-bartin",
+   "year": 1968,
+   "mag": 6.5,
+   "affected": [
+    "Bartın"
+   ],
+   "deaths": 29.0
+  },
+  {
+   "name": "1969-alasehir",
+   "year": 1969,
+   "mag": 6.5,
+   "affected": [
+    "Manisa"
+   ],
+   "deaths": 53.0
+  },
+  {
+   "name": "1970-gediz",
+   "year": 1970,
+   "mag": 7.2,
+   "affected": [
+    "Kütahya",
+    "Uşak"
+   ],
+   "deaths": 1086.0
+  },
+  {
+   "name": "1971-bingol",
+   "year": 1971,
+   "mag": 6.9,
+   "affected": [
+    "Bingöl"
+   ],
+   "deaths": 755.0
+  },
+  {
+   "name": "1975-lice",
+   "year": 1975,
+   "mag": 6.6,
+   "affected": [
+    "Bingöl"
+   ],
+   "deaths": 2311.0
+  },
+  {
+   "name": "1976-caldiran",
+   "year": 1976,
+   "mag": 7.5,
+   "affected": [
+    "Ağrı",
+    "Van",
+    "Iğdır"
+   ],
+   "deaths": 4000.0
+  },
+  {
+   "name": "1983-erzurum",
+   "year": 1983,
+   "mag": 6.9,
+   "affected": [
+    "Kars"
+   ],
+   "deaths": 1342.0
+  },
+  {
+   "name": "1992-erzincan",
+   "year": 1992,
+   "mag": 6.7,
+   "affected": [
+    "Erzincan"
+   ],
+   "deaths": 498.0
+  },
+  {
+   "name": "1999-izmit",
+   "year": 1999,
+   "mag": 7.6,
+   "affected": [
+    "Bilecik",
+    "Bolu",
+    "Bursa",
+    "Eskişehir",
+    "İstanbul",
+    "Kocaeli",
+    "Kütahya",
+    "Sakarya",
+    "Yalova",
+    "Düzce"
+   ],
+   "deaths": 17127.0
+  },
+  {
+   "name": "1999-duzce",
+   "year": 1999,
+   "mag": 7.2,
+   "affected": [
+    "Bolu",
+    "Sakarya",
+    "Düzce"
+   ],
+   "deaths": 894.0
+  },
+  {
+   "name": "2002-afyon",
+   "year": 2002,
+   "mag": 6.5,
+   "affected": [
+    "Afyonkarahisar"
+   ],
+   "deaths": 44.0
+  },
+  {
+   "name": "2011-van",
+   "year": 2011,
+   "mag": 7.2,
+   "affected": [
+    "Van"
+   ],
+   "deaths": 604.0
+  },
+  {
+   "name": "2014-imbros",
+   "year": 2014,
+   "mag": 6.9,
+   "affected": [
+    "Çanakkale"
+   ],
+   "deaths": 0.0
+  },
+  {
+   "name": "2017-bodrum",
+   "year": 2017,
+   "mag": 6.6,
+   "affected": [
+    "Muğla"
+   ],
+   "deaths": 2.0
+  },
+  {
+   "name": "2020-elazig",
+   "year": 2020,
+   "mag": 6.7,
+   "affected": [
+    "Elazığ"
+   ],
+   "deaths": 41.0
+  },
+  {
+   "name": "2020-aegean",
+   "year": 2020,
+   "mag": 7.0,
+   "affected": [
+    "İzmir"
+   ],
+   "deaths": 117.0
+  },
+  {
+   "name": "2023-kahramanmaras",
+   "year": 2023,
+   "mag": 7.8,
+   "affected": [
+    "Adana",
+    "Adıyaman",
+    "Gaziantep",
+    "Hatay",
+    "Malatya",
+    "Kahramanmaraş",
+    "Şanlıurfa",
+    "Kilis",
+    "Osmaniye"
+   ],
+   "deaths": 53537.0
+  }
+ ],
+ "calibration": {
+  "2023-kahramanmaras": {
+   "official": [
+    "Adana",
+    "Adıyaman",
+    "Diyarbakır",
+    "Elazığ",
+    "Gaziantep",
+    "Hatay",
+    "Kahramanmaraş",
+    "Kilis",
+    "Malatya",
+    "Osmaniye",
+    "Şanlıurfa"
+   ],
+   "model": [
+    "Adana",
+    "Adıyaman",
+    "Gaziantep",
+    "Hatay",
+    "Kahramanmaraş",
+    "Kilis",
+    "Malatya",
+    "Osmaniye",
+    "Şanlıurfa"
+   ],
+   "missed": [
+    "Diyarbakır",
+    "Elazığ"
+   ],
+   "extra": []
+  },
+  "1999-izmit": {
+   "official": [
+    "Bolu",
+    "Bursa",
+    "Düzce",
+    "Eskişehir",
+    "Kocaeli",
+    "Sakarya",
+    "Tekirdağ",
+    "Yalova",
+    "Zonguldak",
+    "İstanbul"
+   ],
+   "model": [
+    "Bilecik",
+    "Bolu",
+    "Bursa",
+    "Düzce",
+    "Eskişehir",
+    "Kocaeli",
+    "Kütahya",
+    "Sakarya",
+    "Yalova",
+    "İstanbul"
+   ],
+   "missed": [
+    "Tekirdağ",
+    "Zonguldak"
+   ],
+   "extra": [
+    "Bilecik",
+    "Kütahya"
+   ]
+  }
+ },
+ "calibration_curve": [
+  {
+   "k": 0.8,
+   "jaccard_2023-kahramanmaras": 0.5454545454545454,
+   "jaccard_1999-izmit": 0.45454545454545453,
+   "mean_jaccard": 0.5
+  },
+  {
+   "k": 0.9,
+   "jaccard_2023-kahramanmaras": 0.7272727272727273,
+   "jaccard_1999-izmit": 0.45454545454545453,
+   "mean_jaccard": 0.5909090909090909
+  },
+  {
+   "k": 1.0,
+   "jaccard_2023-kahramanmaras": 0.8181818181818182,
+   "jaccard_1999-izmit": 0.5454545454545454,
+   "mean_jaccard": 0.6818181818181819
+  },
+  {
+   "k": 1.1,
+   "jaccard_2023-kahramanmaras": 0.8181818181818182,
+   "jaccard_1999-izmit": 0.6363636363636364,
+   "mean_jaccard": 0.7272727272727273
+  },
+  {
+   "k": 1.2,
+   "jaccard_2023-kahramanmaras": 0.8181818181818182,
+   "jaccard_1999-izmit": 0.6363636363636364,
+   "mean_jaccard": 0.7272727272727273
+  },
+  {
+   "k": 1.3,
+   "jaccard_2023-kahramanmaras": 0.8181818181818182,
+   "jaccard_1999-izmit": 0.6666666666666666,
+   "mean_jaccard": 0.7424242424242424
+  },
+  {
+   "k": 1.4,
+   "jaccard_2023-kahramanmaras": 0.6923076923076923,
+   "jaccard_1999-izmit": 0.6666666666666666,
+   "mean_jaccard": 0.6794871794871795
+  },
+  {
+   "k": 1.5,
+   "jaccard_2023-kahramanmaras": 0.6428571428571429,
+   "jaccard_1999-izmit": 0.6666666666666666,
+   "mean_jaccard": 0.6547619047619048
+  },
+  {
+   "k": 1.6,
+   "jaccard_2023-kahramanmaras": 0.7142857142857143,
+   "jaccard_1999-izmit": 0.75,
+   "mean_jaccard": 0.7321428571428572
+  },
+  {
+   "k": 1.7,
+   "jaccard_2023-kahramanmaras": 0.625,
+   "jaccard_1999-izmit": 0.8333333333333334,
+   "mean_jaccard": 0.7291666666666667
+  },
+  {
+   "k": 1.8,
+   "jaccard_2023-kahramanmaras": 0.6875,
+   "jaccard_1999-izmit": 0.7692307692307693,
+   "mean_jaccard": 0.7283653846153846
+  },
+  {
+   "k": 1.9,
+   "jaccard_2023-kahramanmaras": 0.6111111111111112,
+   "jaccard_1999-izmit": 0.7692307692307693,
+   "mean_jaccard": 0.6901709401709402
+  },
+  {
+   "k": 2.0,
+   "jaccard_2023-kahramanmaras": 0.5789473684210527,
+   "jaccard_1999-izmit": 0.5882352941176471,
+   "mean_jaccard": 0.5835913312693499
+  }
+ ],
+ "models": [
+  {
+   "key": "pmedian",
+   "label": "p-median (efficiency)",
+   "group": "classic",
+   "depots": [
+    "Adana",
+    "Ankara",
+    "Diyarbakır",
+    "İstanbul",
+    "İzmir"
+   ],
+   "normal_avg_km": 161.09545430195234,
+   "normal_max_h": 7.644,
+   "pct_pop_within_radius": 75.93620014308387,
+   "hist": {
+    "personkm": 33559119848.399998,
+    "personkm_big": 26141919065.399998,
+    "late_pop": 5833226.0,
+    "late_pct": 6.3145459505334625,
+    "events_with_loss": 6,
+    "worst_aff_km": 612.769154306687,
+    "mean_aff_km": 276.7558946101242,
+    "personkm_vs_pm_pct": 0.0,
+    "big_vs_pm_pct": 0.0,
+    "late_vs_pm_pct": 0.0
+   },
+   "q2023": {
+    "lost": 2,
+    "aff_km": 735.6298240251786,
+    "max_h": 15.071,
+    "late_pct": 79.72975396951261
+   }
+  },
+  {
+   "key": "pcenter",
+   "label": "p-center (worst-case distance)",
+   "group": "classic",
+   "depots": [
+    "Adana",
+    "Denizli",
+    "Kocaeli",
+    "Muş",
+    "Samsun"
+   ],
+   "normal_avg_km": 195.99591353652522,
+   "normal_max_h": 5.829,
+   "pct_pop_within_radius": 68.69673557297338,
+   "hist": {
+    "personkm": 37071303667.299995,
+    "personkm_big": 28863350669.399994,
+    "late_pop": 31302630.0,
+    "late_pct": 33.88551986628793,
+    "events_with_loss": 6,
+    "worst_aff_km": 711.0,
+    "mean_aff_km": 287.9029483701427,
+    "personkm_vs_pm_pct": 10.465661300909979,
+    "big_vs_pm_pct": 10.410221212879245,
+    "late_vs_pm_pct": 436.6263882112574
+   },
+   "q2023": {
+    "lost": 1,
+    "aff_km": 521.580498116996,
+    "max_h": 8.529,
+    "late_pct": 56.59773897153556
+   }
+  },
+  {
+   "key": "mclp",
+   "label": "MCLP (250 km coverage)",
+   "group": "classic",
+   "depots": [
+    "Denizli",
+    "Diyarbakır",
+    "Aksaray",
+    "Yalova",
+    "Osmaniye"
+   ],
+   "normal_avg_km": 191.3300155166263,
+   "normal_max_h": 8.429,
+   "pct_pop_within_radius": 84.3144767826035,
+   "hist": {
+    "personkm": 32564633126.699997,
+    "personkm_big": 25881693088.399998,
+    "late_pop": 24621263.0,
+    "late_pct": 26.652849825065818,
+    "events_with_loss": 3,
+    "worst_aff_km": 575.4100199643665,
+    "mean_aff_km": 274.4717334345209,
+    "personkm_vs_pm_pct": -2.9633873778349806,
+    "big_vs_pm_pct": -0.9954356309840318,
+    "late_vs_pm_pct": 322.0865606784308
+   },
+   "q2023": {
+    "lost": 2,
+    "aff_km": 505.6395443093188,
+    "max_h": 13.557,
+    "late_pct": 38.022068460087915
+   }
+  },
+  {
+   "key": "v1_2023",
+   "label": "v1: tuned to 2023 only",
+   "group": "hindsight",
+   "depots": [
+    "Ankara",
+    "Bingöl",
+    "Mersin",
+    "İstanbul",
+    "İzmir"
+   ],
+   "normal_avg_km": 168.8232273544326,
+   "normal_max_h": 7.385,
+   "pct_pop_within_radius": 67.89440358848903,
+   "hist": {
+    "personkm": 32436669984.7,
+    "personkm_big": 24985779388.8,
+    "late_pop": 8095378.0,
+    "late_pct": 8.763356051683525,
+    "events_with_loss": 7,
+    "worst_aff_km": 731.3,
+    "mean_aff_km": 289.94866962240224,
+    "personkm_vs_pm_pct": -3.344693987120495,
+    "big_vs_pm_pct": -4.422550898836652,
+    "late_vs_pm_pct": 38.780462131931806
+   },
+   "q2023": {
+    "lost": 0,
+    "aff_km": 221.98782437225367,
+    "max_h": 7.385,
+    "late_pct": 0.0
+   }
+  },
+  {
+   "key": "hist_exp",
+   "label": "robust, history-trained, expected",
+   "group": "history",
+   "depots": [
+    "Bitlis",
+    "İstanbul",
+    "İzmir",
+    "Kahramanmaraş",
+    "Kırıkkale"
+   ],
+   "normal_avg_km": 164.39983462607194,
+   "normal_max_h": 7.289,
+   "pct_pop_within_radius": 75.45676977259998,
+   "hist": {
+    "personkm": 30980156393.8,
+    "personkm_big": 23761337573.8,
+    "late_pop": 5447743.0,
+    "late_pct": 5.897255395247333,
+    "events_with_loss": 4,
+    "worst_aff_km": 483.79400279221596,
+    "mean_aff_km": 254.20050134808992,
+    "personkm_vs_pm_pct": -7.6848363909727375,
+    "big_vs_pm_pct": -9.106376183188502,
+    "late_vs_pm_pct": -6.608401594589342
+   },
+   "q2023": {
+    "lost": 1,
+    "aff_km": 440.56450474018186,
+    "max_h": 7.289,
+    "late_pct": 20.508273003271164
+   }
+  },
+  {
+   "key": "hist_worst",
+   "label": "robust, history-trained, worst case",
+   "group": "history",
+   "depots": [
+    "Afyonkarahisar",
+    "İstanbul",
+    "Mardin",
+    "Muş",
+    "Kırıkkale"
+   ],
+   "normal_avg_km": 205.43305027235456,
+   "normal_max_h": 6.315,
+   "pct_pop_within_radius": 61.37966115570466,
+   "hist": {
+    "personkm": 27734840942.6,
+    "personkm_big": 19696769305.1,
+    "late_pop": 1846987.0,
+    "late_pct": 1.9993883798669807,
+    "events_with_loss": 5,
+    "worst_aff_km": 370.76888519457765,
+    "mean_aff_km": 270.9093504831659,
+    "personkm_vs_pm_pct": -17.35527907796928,
+    "big_vs_pm_pct": -24.654462987877746,
+    "late_vs_pm_pct": -68.33678311109496
+   },
+   "q2023": {
+    "lost": 0,
+    "aff_km": 329.1548525257765,
+    "max_h": 6.315,
+    "late_pct": 0.0
+   }
+  },
+  {
+   "key": "any_exp",
+   "label": "robust, quake-anywhere, expected",
+   "group": "anywhere",
+   "depots": [
+    "Erzurum",
+    "İstanbul",
+    "Kahramanmaraş",
+    "Uşak",
+    "Kırıkkale"
+   ],
+   "normal_avg_km": 172.8031182604206,
+   "normal_max_h": 7.436,
+   "pct_pop_within_radius": 72.0431921286963,
+   "hist": {
+    "personkm": 31768441924.5,
+    "personkm_big": 24435422028.2,
+    "late_pop": 10190491.0,
+    "late_pct": 11.031344178675349,
+    "events_with_loss": 6,
+    "worst_aff_km": 631.6,
+    "mean_aff_km": 279.29566548297316,
+    "personkm_vs_pm_pct": -5.335890607349681,
+    "big_vs_pm_pct": -6.527818531343488,
+    "late_vs_pm_pct": 74.69734585973524
+   },
+   "q2023": {
+    "lost": 1,
+    "aff_km": 494.47476022199146,
+    "max_h": 7.769,
+    "late_pct": 40.725162269763715
+   }
+  },
+  {
+   "key": "any_worst",
+   "label": "robust, quake-anywhere, worst case",
+   "group": "anywhere",
+   "depots": [
+    "Adıyaman",
+    "Afyonkarahisar",
+    "İstanbul",
+    "Muş",
+    "Tokat"
+   ],
+   "normal_avg_km": 194.47817538989148,
+   "normal_max_h": 6.09,
+   "pct_pop_within_radius": 59.63525044461652,
+   "hist": {
+    "personkm": 29380830898.6,
+    "personkm_big": 21374690476.0,
+    "late_pop": 4018503.0,
+    "late_pct": 4.350083786545656,
+    "events_with_loss": 5,
+    "worst_aff_km": 474.05548794155095,
+    "mean_aff_km": 281.67558574328933,
+    "personkm_vs_pm_pct": -12.450531982587766,
+    "big_vs_pm_pct": -18.23595497129986,
+    "late_vs_pm_pct": -31.110109568873213
+   },
+   "q2023": {
+    "lost": 1,
+    "aff_km": 434.97489156390844,
+    "max_h": 6.803,
+    "late_pct": 28.603830867599775
+   }
+  }
+ ],
+ "per_event": {
+  "pmedian": [
+   {
+    "event": "1939-dikili",
+    "year": 1939,
+    "mag": 6.6,
+    "aff_pop": 1477756.0,
+    "aff_km": 38.2,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1939-erzincan",
+    "year": 1939,
+    "mag": 7.8,
+    "aff_pop": 7561973.0,
+    "aff_km": 612.769154306687,
+    "lost": 1,
+    "late_pop": 4348085.0,
+    "max_hours": 12.986
+   },
+   {
+    "event": "1942-niksar-erbaa",
+    "year": 1942,
+    "mag": 7.0,
+    "aff_pop": 1392403.0,
+    "aff_km": 402.29999999999995,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1943-adapazari-hendek",
+    "year": 1943,
+    "mag": 6.6,
+    "aff_pop": 1123693.0,
+    "aff_km": 159.0,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1943-tosya-ladik",
+    "year": 1943,
+    "mag": 7.5,
+    "aff_pop": 7542837.0,
+    "aff_km": 453.3057075209235,
+    "lost": 1,
+    "late_pop": 519590.0,
+    "max_hours": 8.429
+   },
+   {
+    "event": "1944-bolu-gerede",
+    "year": 1944,
+    "mag": 7.5,
+    "aff_pop": 7895144.0,
+    "aff_km": 413.8740227410671,
+    "lost": 1,
+    "late_pop": 0.0,
+    "max_hours": 8.429
+   },
+   {
+    "event": "1944-edremit",
+    "year": 1944,
+    "mag": 6.8,
+    "aff_pop": 573976.0,
+    "aff_km": 307.6,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1949-karliova",
+    "year": 1949,
+    "mag": 6.8,
+    "aff_pop": 736877.0,
+    "aff_km": 314.0,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1951-kursunlu",
+    "year": 1951,
+    "mag": 6.9,
+    "aff_pop": 249614.0,
+    "aff_km": 217.4,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1953-yenice-gonen",
+    "year": 1953,
+    "mag": 7.2,
+    "aff_pop": 1284517.0,
+    "aff_km": 202.7,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1955-soke",
+    "year": 1955,
+    "mag": 6.8,
+    "aff_pop": 1172107.0,
+    "aff_km": 108.4,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1957-fethiye",
+    "year": 1957,
+    "mag": 7.1,
+    "aff_pop": 1099547.0,
+    "aff_km": 205.6,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1957-abant",
+    "year": 1957,
+    "mag": 7.1,
+    "aff_pop": 1866488.0,
+    "aff_km": 177.06821377903313,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1964-manyas",
+    "year": 1964,
+    "mag": 7.0,
+    "aff_pop": 1284517.0,
+    "aff_km": 202.7,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1966-varto",
+    "year": 1966,
+    "mag": 6.8,
+    "aff_pop": 389127.0,
+    "aff_km": 249.6,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1967-mudurnu",
+    "year": 1967,
+    "mag": 7.2,
+    "aff_pop": 4027659.0,
+    "aff_km": 137.2171961429704,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1968-bartin",
+    "year": 1968,
+    "mag": 6.5,
+    "aff_pop": 206663.0,
+    "aff_km": 287.1,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1969-alasehir",
+    "year": 1969,
+    "mag": 6.5,
+    "aff_pop": 1477756.0,
+    "aff_km": 38.2,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1970-gediz",
+    "year": 1970,
+    "mag": 7.2,
+    "aff_pop": 944883.0,
+    "aff_km": 276.4869780703008,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1971-bingol",
+    "year": 1971,
+    "mag": 6.9,
+    "aff_pop": 282299.0,
+    "aff_km": 138.8,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1975-lice",
+    "year": 1975,
+    "mag": 6.6,
+    "aff_pop": 282299.0,
+    "aff_km": 138.8,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1976-caldiran",
+    "year": 1976,
+    "mag": 7.5,
+    "aff_pop": 1808573.0,
+    "aff_km": 444.1990160198123,
+    "lost": 0,
+    "late_pop": 696560.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1983-erzurum",
+    "year": 1983,
+    "mag": 6.9,
+    "aff_pop": 268991.0,
+    "aff_km": 520.1,
+    "lost": 0,
+    "late_pop": 268991.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1992-erzincan",
+    "year": 1992,
+    "mag": 6.7,
+    "aff_pop": 239625.0,
+    "aff_km": 349.4,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1999-izmit",
+    "year": 1999,
+    "mag": 7.6,
+    "aff_pop": 25083787.0,
+    "aff_km": 395.7110232278722,
+    "lost": 1,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "1999-duzce",
+    "year": 1999,
+    "mag": 7.2,
+    "aff_pop": 1866488.0,
+    "aff_km": 177.06821377903313,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "2002-afyon",
+    "year": 2002,
+    "mag": 6.5,
+    "aff_pop": 751808.0,
+    "aff_km": 260.5,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "2011-van",
+    "year": 2011,
+    "mag": 7.2,
+    "aff_pop": 1112013.0,
+    "aff_km": 403.4,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "2014-imbros",
+    "year": 2014,
+    "mag": 6.9,
+    "aff_pop": 573976.0,
+    "aff_km": 307.6,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "2017-bodrum",
+    "year": 2017,
+    "mag": 6.6,
+    "aff_pop": 1099547.0,
+    "aff_km": 205.6,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "2020-elazig",
+    "year": 2020,
+    "mag": 6.7,
+    "aff_pop": 605678.0,
+    "aff_km": 157.0,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   },
+   {
+    "event": "2020-aegean",
+    "year": 2020,
+    "mag": 7.0,
+    "aff_pop": 4504185.0,
+    "aff_km": 478.2,
+    "lost": 1,
+    "late_pop": 0.0,
+    "max_hours": 7.758
+   },
+   {
+    "event": "2023-kahramanmaras",
+    "year": 2023,
+    "mag": 7.8,
+    "aff_pop": 11590794.0,
+    "aff_km": 353.04499654639704,
+    "lost": 1,
+    "late_pop": 0.0,
+    "max_hours": 7.644
+   }
+  ],
+  "hist_exp": [
+   {
+    "event": "1939-dikili",
+    "year": 1939,
+    "mag": 6.6,
+    "aff_pop": 1477756.0,
+    "aff_km": 38.2,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1939-erzincan",
+    "year": 1939,
+    "mag": 7.8,
+    "aff_pop": 7561973.0,
+    "aff_km": 331.8356905003496,
+    "lost": 0,
+    "late_pop": 1764151.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1942-niksar-erbaa",
+    "year": 1942,
+    "mag": 7.0,
+    "aff_pop": 1392403.0,
+    "aff_km": 333.1,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1943-adapazari-hendek",
+    "year": 1943,
+    "mag": 6.6,
+    "aff_pop": 1123693.0,
+    "aff_km": 159.0,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1943-tosya-ladik",
+    "year": 1943,
+    "mag": 7.5,
+    "aff_pop": 7542837.0,
+    "aff_km": 453.8147569674381,
+    "lost": 1,
+    "late_pop": 802420.0,
+    "max_hours": 8.415
+   },
+   {
+    "event": "1944-bolu-gerede",
+    "year": 1944,
+    "mag": 7.5,
+    "aff_pop": 7895144.0,
+    "aff_km": 122.11766803746707,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1944-edremit",
+    "year": 1944,
+    "mag": 6.8,
+    "aff_pop": 573976.0,
+    "aff_km": 307.6,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1949-karliova",
+    "year": 1949,
+    "mag": 6.8,
+    "aff_pop": 736877.0,
+    "aff_km": 283.4,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1951-kursunlu",
+    "year": 1951,
+    "mag": 6.9,
+    "aff_pop": 249614.0,
+    "aff_km": 291.2,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1953-yenice-gonen",
+    "year": 1953,
+    "mag": 7.2,
+    "aff_pop": 1284517.0,
+    "aff_km": 202.7,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1955-soke",
+    "year": 1955,
+    "mag": 6.8,
+    "aff_pop": 1172107.0,
+    "aff_km": 108.4,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1957-fethiye",
+    "year": 1957,
+    "mag": 7.1,
+    "aff_pop": 1099547.0,
+    "aff_km": 205.6,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1957-abant",
+    "year": 1957,
+    "mag": 7.1,
+    "aff_pop": 1866488.0,
+    "aff_km": 189.6188365529272,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1964-manyas",
+    "year": 1964,
+    "mag": 7.0,
+    "aff_pop": 1284517.0,
+    "aff_km": 202.7,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1966-varto",
+    "year": 1966,
+    "mag": 6.8,
+    "aff_pop": 389127.0,
+    "aff_km": 83.7,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1967-mudurnu",
+    "year": 1967,
+    "mag": 7.2,
+    "aff_pop": 4027659.0,
+    "aff_km": 143.03337541733302,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1968-bartin",
+    "year": 1968,
+    "mag": 6.5,
+    "aff_pop": 206663.0,
+    "aff_km": 360.8999999999999,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1969-alasehir",
+    "year": 1969,
+    "mag": 6.5,
+    "aff_pop": 1477756.0,
+    "aff_km": 38.2,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1970-gediz",
+    "year": 1970,
+    "mag": 7.2,
+    "aff_pop": 944883.0,
+    "aff_km": 276.54735358769284,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1971-bingol",
+    "year": 1971,
+    "mag": 6.9,
+    "aff_pop": 282299.0,
+    "aff_km": 196.3,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1975-lice",
+    "year": 1975,
+    "mag": 6.6,
+    "aff_pop": 282299.0,
+    "aff_km": 196.3,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1976-caldiran",
+    "year": 1976,
+    "mag": 7.5,
+    "aff_pop": 1808573.0,
+    "aff_km": 200.93753036233537,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1983-erzurum",
+    "year": 1983,
+    "mag": 6.9,
+    "aff_pop": 268991.0,
+    "aff_km": 408.6,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1992-erzincan",
+    "year": 1992,
+    "mag": 6.7,
+    "aff_pop": 239625.0,
+    "aff_km": 347.7,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1999-izmit",
+    "year": 1999,
+    "mag": 7.6,
+    "aff_pop": 25083787.0,
+    "aff_km": 434.2984937162797,
+    "lost": 1,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "1999-duzce",
+    "year": 1999,
+    "mag": 7.2,
+    "aff_pop": 1866488.0,
+    "aff_km": 189.6188365529272,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "2002-afyon",
+    "year": 2002,
+    "mag": 6.5,
+    "aff_pop": 751808.0,
+    "aff_km": 329.0,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "2011-van",
+    "year": 2011,
+    "mag": 7.2,
+    "aff_pop": 1112013.0,
+    "aff_km": 160.1,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "2014-imbros",
+    "year": 2014,
+    "mag": 6.9,
+    "aff_pop": 573976.0,
+    "aff_km": 307.6,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "2017-bodrum",
+    "year": 2017,
+    "mag": 6.6,
+    "aff_pop": 1099547.0,
+    "aff_km": 205.6,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "2020-elazig",
+    "year": 2020,
+    "mag": 6.7,
+    "aff_pop": 605678.0,
+    "aff_km": 318.9,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "2020-aegean",
+    "year": 2020,
+    "mag": 7.0,
+    "aff_pop": 4504185.0,
+    "aff_km": 478.2,
+    "lost": 1,
+    "late_pop": 0.0,
+    "max_hours": 7.289
+   },
+   {
+    "event": "2023-kahramanmaras",
+    "year": 2023,
+    "mag": 7.8,
+    "aff_pop": 11590794.0,
+    "aff_km": 483.79400279221596,
+    "lost": 1,
+    "late_pop": 2881172.0,
+    "max_hours": 7.289
+   }
+  ],
+  "any_worst": [
+   {
+    "event": "1939-dikili",
+    "year": 1939,
+    "mag": 6.6,
+    "aff_pop": 1477756.0,
+    "aff_km": 306.1,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1939-erzincan",
+    "year": 1939,
+    "mag": 7.8,
+    "aff_pop": 7561973.0,
+    "aff_km": 286.9463147911266,
+    "lost": 1,
+    "late_pop": 0.0,
+    "max_hours": 9.94
+   },
+   {
+    "event": "1942-niksar-erbaa",
+    "year": 1942,
+    "mag": 7.0,
+    "aff_pop": 1392403.0,
+    "aff_km": 239.69999999999996,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1943-adapazari-hendek",
+    "year": 1943,
+    "mag": 6.6,
+    "aff_pop": 1123693.0,
+    "aff_km": 159.0,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1943-tosya-ladik",
+    "year": 1943,
+    "mag": 7.5,
+    "aff_pop": 7542837.0,
+    "aff_km": 267.7754597507543,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1944-bolu-gerede",
+    "year": 1944,
+    "mag": 7.5,
+    "aff_pop": 7895144.0,
+    "aff_km": 273.5802073147747,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1944-edremit",
+    "year": 1944,
+    "mag": 6.8,
+    "aff_pop": 573976.0,
+    "aff_km": 307.6,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1949-karliova",
+    "year": 1949,
+    "mag": 6.8,
+    "aff_pop": 736877.0,
+    "aff_km": 203.1,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1951-kursunlu",
+    "year": 1951,
+    "mag": 6.9,
+    "aff_pop": 249614.0,
+    "aff_km": 397.9,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1953-yenice-gonen",
+    "year": 1953,
+    "mag": 7.2,
+    "aff_pop": 1284517.0,
+    "aff_km": 280.7,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1955-soke",
+    "year": 1955,
+    "mag": 6.8,
+    "aff_pop": 1172107.0,
+    "aff_km": 362.6,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1957-fethiye",
+    "year": 1957,
+    "mag": 7.1,
+    "aff_pop": 1099547.0,
+    "aff_km": 367.0,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1957-abant",
+    "year": 1957,
+    "mag": 7.1,
+    "aff_pop": 1866488.0,
+    "aff_km": 189.6188365529272,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1964-manyas",
+    "year": 1964,
+    "mag": 7.0,
+    "aff_pop": 1284517.0,
+    "aff_km": 280.7,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1966-varto",
+    "year": 1966,
+    "mag": 6.8,
+    "aff_pop": 389127.0,
+    "aff_km": 444.5,
+    "lost": 1,
+    "late_pop": 0.0,
+    "max_hours": 9.94
+   },
+   {
+    "event": "1967-mudurnu",
+    "year": 1967,
+    "mag": 7.2,
+    "aff_pop": 4027659.0,
+    "aff_km": 143.03337541733302,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1968-bartin",
+    "year": 1968,
+    "mag": 6.5,
+    "aff_pop": 206663.0,
+    "aff_km": 436.7,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1969-alasehir",
+    "year": 1969,
+    "mag": 6.5,
+    "aff_pop": 1477756.0,
+    "aff_km": 306.1,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1970-gediz",
+    "year": 1970,
+    "mag": 7.2,
+    "aff_pop": 944883.0,
+    "aff_km": 104.49080722163485,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1971-bingol",
+    "year": 1971,
+    "mag": 6.9,
+    "aff_pop": 282299.0,
+    "aff_km": 115.9,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1975-lice",
+    "year": 1975,
+    "mag": 6.6,
+    "aff_pop": 282299.0,
+    "aff_km": 115.9,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1976-caldiran",
+    "year": 1976,
+    "mag": 7.5,
+    "aff_pop": 1808573.0,
+    "aff_km": 245.5362960743083,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1983-erzurum",
+    "year": 1983,
+    "mag": 6.9,
+    "aff_pop": 268991.0,
+    "aff_km": 333.3,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1992-erzincan",
+    "year": 1992,
+    "mag": 6.7,
+    "aff_pop": 239625.0,
+    "aff_km": 267.4,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "1999-izmit",
+    "year": 1999,
+    "mag": 7.6,
+    "aff_pop": 25083787.0,
+    "aff_km": 362.2387079112097,
+    "lost": 1,
+    "late_pop": 0.0,
+    "max_hours": 7.485
+   },
+   {
+    "event": "1999-duzce",
+    "year": 1999,
+    "mag": 7.2,
+    "aff_pop": 1866488.0,
+    "aff_km": 189.6188365529272,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "2002-afyon",
+    "year": 2002,
+    "mag": 6.5,
+    "aff_pop": 751808.0,
+    "aff_km": 407.0,
+    "lost": 1,
+    "late_pop": 0.0,
+    "max_hours": 8.694
+   },
+   {
+    "event": "2011-van",
+    "year": 2011,
+    "mag": 7.2,
+    "aff_pop": 1112013.0,
+    "aff_km": 217.7,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "2014-imbros",
+    "year": 2014,
+    "mag": 6.9,
+    "aff_pop": 573976.0,
+    "aff_km": 307.6,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "2017-bodrum",
+    "year": 2017,
+    "mag": 6.6,
+    "aff_pop": 1099547.0,
+    "aff_km": 367.0,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "2020-elazig",
+    "year": 2020,
+    "mag": 6.7,
+    "aff_pop": 605678.0,
+    "aff_km": 202.3,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "2020-aegean",
+    "year": 2020,
+    "mag": 7.0,
+    "aff_pop": 4504185.0,
+    "aff_km": 332.6,
+    "lost": 0,
+    "late_pop": 0.0,
+    "max_hours": 6.09
+   },
+   {
+    "event": "2023-kahramanmaras",
+    "year": 2023,
+    "mag": 7.8,
+    "aff_pop": 11590794.0,
+    "aff_km": 474.05548794155095,
+    "lost": 1,
+    "late_pop": 4018503.0,
+    "max_hours": 6.803
+   }
+  ]
+ },
+ "loo": {
+  "rows": [
+   {
+    "criterion": "expected",
+    "event": "1939-dikili",
+    "year": 1939,
+    "mag": 6.6,
+    "aff_pop": 1477756.0,
+    "robust_aff_km": 206.90000000000003,
+    "pm_aff_km": 38.2,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, Denizli, İstanbul, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1939-erzincan",
+    "year": 1939,
+    "mag": 7.8,
+    "aff_pop": 7561973.0,
+    "robust_aff_km": 331.8356905003496,
+    "pm_aff_km": 612.769154306687,
+    "robust_lost": 0,
+    "pm_lost": 1,
+    "robust_late": 1764151.0,
+    "pm_late": 4348085.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1942-niksar-erbaa",
+    "year": 1942,
+    "mag": 7.0,
+    "aff_pop": 1392403.0,
+    "robust_aff_km": 402.29999999999995,
+    "pm_aff_km": 402.29999999999995,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Ankara, Bitlis, İstanbul, İzmir, Kahramanmaraş"
+   },
+   {
+    "criterion": "expected",
+    "event": "1943-adapazari-hendek",
+    "year": 1943,
+    "mag": 6.6,
+    "aff_pop": 1123693.0,
+    "robust_aff_km": 159.0,
+    "pm_aff_km": 159.0,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1943-tosya-ladik",
+    "year": 1943,
+    "mag": 7.5,
+    "aff_pop": 7542837.0,
+    "robust_aff_km": 453.8147569674381,
+    "pm_aff_km": 453.3057075209235,
+    "robust_lost": 1,
+    "pm_lost": 1,
+    "robust_late": 802420.0,
+    "pm_late": 519590.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1944-bolu-gerede",
+    "year": 1944,
+    "mag": 7.5,
+    "aff_pop": 7895144.0,
+    "robust_aff_km": 413.8740227410671,
+    "pm_aff_km": 413.8740227410671,
+    "robust_lost": 1,
+    "pm_lost": 1,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Ankara, Bitlis, İstanbul, İzmir, Kahramanmaraş"
+   },
+   {
+    "criterion": "expected",
+    "event": "1944-edremit",
+    "year": 1944,
+    "mag": 6.8,
+    "aff_pop": 573976.0,
+    "robust_aff_km": 307.6,
+    "pm_aff_km": 307.6,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1949-karliova",
+    "year": 1949,
+    "mag": 6.8,
+    "aff_pop": 736877.0,
+    "robust_aff_km": 283.4,
+    "pm_aff_km": 314.0,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1951-kursunlu",
+    "year": 1951,
+    "mag": 6.9,
+    "aff_pop": 249614.0,
+    "robust_aff_km": 291.2,
+    "pm_aff_km": 217.4,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1953-yenice-gonen",
+    "year": 1953,
+    "mag": 7.2,
+    "aff_pop": 1284517.0,
+    "robust_aff_km": 202.7,
+    "pm_aff_km": 202.7,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1955-soke",
+    "year": 1955,
+    "mag": 6.8,
+    "aff_pop": 1172107.0,
+    "robust_aff_km": 555.3,
+    "pm_aff_km": 108.4,
+    "robust_lost": 1,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Aydın, Bitlis, İstanbul, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1957-fethiye",
+    "year": 1957,
+    "mag": 7.1,
+    "aff_pop": 1099547.0,
+    "robust_aff_km": 205.6,
+    "pm_aff_km": 205.6,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1957-abant",
+    "year": 1957,
+    "mag": 7.1,
+    "aff_pop": 1866488.0,
+    "robust_aff_km": 189.6188365529272,
+    "pm_aff_km": 177.06821377903313,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1964-manyas",
+    "year": 1964,
+    "mag": 7.0,
+    "aff_pop": 1284517.0,
+    "robust_aff_km": 202.7,
+    "pm_aff_km": 202.7,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1966-varto",
+    "year": 1966,
+    "mag": 6.8,
+    "aff_pop": 389127.0,
+    "robust_aff_km": 556.0,
+    "pm_aff_km": 249.6,
+    "robust_lost": 1,
+    "pm_lost": 0,
+    "robust_late": 389127.0,
+    "pm_late": 0.0,
+    "depots": "Gaziantep, İstanbul, İzmir, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1967-mudurnu",
+    "year": 1967,
+    "mag": 7.2,
+    "aff_pop": 4027659.0,
+    "robust_aff_km": 383.67191596905303,
+    "pm_aff_km": 137.2171961429704,
+    "robust_lost": 1,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İzmir, Kocaeli, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1968-bartin",
+    "year": 1968,
+    "mag": 6.5,
+    "aff_pop": 206663.0,
+    "robust_aff_km": 360.8999999999999,
+    "pm_aff_km": 287.1,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1969-alasehir",
+    "year": 1969,
+    "mag": 6.5,
+    "aff_pop": 1477756.0,
+    "robust_aff_km": 206.90000000000003,
+    "pm_aff_km": 38.2,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, Denizli, İstanbul, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1970-gediz",
+    "year": 1970,
+    "mag": 7.2,
+    "aff_pop": 944883.0,
+    "robust_aff_km": 276.54735358769284,
+    "pm_aff_km": 276.4869780703008,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1971-bingol",
+    "year": 1971,
+    "mag": 6.9,
+    "aff_pop": 282299.0,
+    "robust_aff_km": 196.3,
+    "pm_aff_km": 138.8,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1975-lice",
+    "year": 1975,
+    "mag": 6.6,
+    "aff_pop": 282299.0,
+    "robust_aff_km": 196.3,
+    "pm_aff_km": 138.8,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1976-caldiran",
+    "year": 1976,
+    "mag": 7.5,
+    "aff_pop": 1808573.0,
+    "robust_aff_km": 200.93753036233537,
+    "pm_aff_km": 444.1990160198123,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 696560.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1983-erzurum",
+    "year": 1983,
+    "mag": 6.9,
+    "aff_pop": 268991.0,
+    "robust_aff_km": 408.6,
+    "pm_aff_km": 520.1,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 268991.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1992-erzincan",
+    "year": 1992,
+    "mag": 6.7,
+    "aff_pop": 239625.0,
+    "robust_aff_km": 347.7,
+    "pm_aff_km": 349.4,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1999-izmit",
+    "year": 1999,
+    "mag": 7.6,
+    "aff_pop": 25083787.0,
+    "robust_aff_km": 434.2984937162797,
+    "pm_aff_km": 395.7110232278722,
+    "robust_lost": 1,
+    "pm_lost": 1,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "1999-duzce",
+    "year": 1999,
+    "mag": 7.2,
+    "aff_pop": 1866488.0,
+    "robust_aff_km": 189.6188365529272,
+    "pm_aff_km": 177.06821377903313,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "2002-afyon",
+    "year": 2002,
+    "mag": 6.5,
+    "aff_pop": 751808.0,
+    "robust_aff_km": 329.0,
+    "pm_aff_km": 260.5,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "2011-van",
+    "year": 2011,
+    "mag": 7.2,
+    "aff_pop": 1112013.0,
+    "robust_aff_km": 160.1,
+    "pm_aff_km": 403.4,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "2014-imbros",
+    "year": 2014,
+    "mag": 6.9,
+    "aff_pop": 573976.0,
+    "robust_aff_km": 307.6,
+    "pm_aff_km": 307.6,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "2017-bodrum",
+    "year": 2017,
+    "mag": 6.6,
+    "aff_pop": 1099547.0,
+    "robust_aff_km": 205.6,
+    "pm_aff_km": 205.6,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "2020-elazig",
+    "year": 2020,
+    "mag": 6.7,
+    "aff_pop": 605678.0,
+    "robust_aff_km": 332.8,
+    "pm_aff_km": 157.0,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, Gaziantep, İstanbul, İzmir, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "2020-aegean",
+    "year": 2020,
+    "mag": 7.0,
+    "aff_pop": 4504185.0,
+    "robust_aff_km": 478.2,
+    "pm_aff_km": 478.2,
+    "robust_lost": 1,
+    "pm_lost": 1,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "expected",
+    "event": "2023-kahramanmaras",
+    "year": 2023,
+    "mag": 7.8,
+    "aff_pop": 11590794.0,
+    "robust_aff_km": 483.79400279221596,
+    "pm_aff_km": 353.04499654639704,
+    "robust_lost": 1,
+    "pm_lost": 1,
+    "robust_late": 2881172.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, İzmir, Kahramanmaraş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1939-dikili",
+    "year": 1939,
+    "mag": 6.6,
+    "aff_pop": 1477756.0,
+    "robust_aff_km": 306.1,
+    "pm_aff_km": 38.2,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1939-erzincan",
+    "year": 1939,
+    "mag": 7.8,
+    "aff_pop": 7561973.0,
+    "robust_aff_km": 701.5858332607112,
+    "pm_aff_km": 612.769154306687,
+    "robust_lost": 2,
+    "pm_lost": 1,
+    "robust_late": 6793886.0,
+    "pm_late": 4348085.0,
+    "depots": "Afyonkarahisar, Diyarbakır, İstanbul, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1942-niksar-erbaa",
+    "year": 1942,
+    "mag": 7.0,
+    "aff_pop": 1392403.0,
+    "robust_aff_km": 333.1,
+    "pm_aff_km": 402.29999999999995,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, Mersin, İstanbul, Uşak, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1943-adapazari-hendek",
+    "year": 1943,
+    "mag": 6.6,
+    "aff_pop": 1123693.0,
+    "robust_aff_km": 159.0,
+    "pm_aff_km": 159.0,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1943-tosya-ladik",
+    "year": 1943,
+    "mag": 7.5,
+    "aff_pop": 7542837.0,
+    "robust_aff_km": 300.86756973536615,
+    "pm_aff_km": 453.3057075209235,
+    "robust_lost": 1,
+    "pm_lost": 1,
+    "robust_late": 0.0,
+    "pm_late": 519590.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1944-bolu-gerede",
+    "year": 1944,
+    "mag": 7.5,
+    "aff_pop": 7895144.0,
+    "robust_aff_km": 122.11766803746707,
+    "pm_aff_km": 413.8740227410671,
+    "robust_lost": 0,
+    "pm_lost": 1,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1944-edremit",
+    "year": 1944,
+    "mag": 6.8,
+    "aff_pop": 573976.0,
+    "robust_aff_km": 307.6,
+    "pm_aff_km": 307.6,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, Mersin, İstanbul, Uşak, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1949-karliova",
+    "year": 1949,
+    "mag": 6.8,
+    "aff_pop": 736877.0,
+    "robust_aff_km": 203.1,
+    "pm_aff_km": 314.0,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1951-kursunlu",
+    "year": 1951,
+    "mag": 6.9,
+    "aff_pop": 249614.0,
+    "robust_aff_km": 291.2,
+    "pm_aff_km": 217.4,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1953-yenice-gonen",
+    "year": 1953,
+    "mag": 7.2,
+    "aff_pop": 1284517.0,
+    "robust_aff_km": 227.1,
+    "pm_aff_km": 202.7,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, Mersin, İstanbul, Uşak, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1955-soke",
+    "year": 1955,
+    "mag": 6.8,
+    "aff_pop": 1172107.0,
+    "robust_aff_km": 362.6,
+    "pm_aff_km": 108.4,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1957-fethiye",
+    "year": 1957,
+    "mag": 7.1,
+    "aff_pop": 1099547.0,
+    "robust_aff_km": 367.0,
+    "pm_aff_km": 205.6,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1957-abant",
+    "year": 1957,
+    "mag": 7.1,
+    "aff_pop": 1866488.0,
+    "robust_aff_km": 189.6188365529272,
+    "pm_aff_km": 177.06821377903313,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1964-manyas",
+    "year": 1964,
+    "mag": 7.0,
+    "aff_pop": 1284517.0,
+    "robust_aff_km": 280.7,
+    "pm_aff_km": 202.7,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1966-varto",
+    "year": 1966,
+    "mag": 6.8,
+    "aff_pop": 389127.0,
+    "robust_aff_km": 83.7,
+    "pm_aff_km": 249.6,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, Mersin, İstanbul, Uşak, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1967-mudurnu",
+    "year": 1967,
+    "mag": 7.2,
+    "aff_pop": 4027659.0,
+    "robust_aff_km": 143.03337541733302,
+    "pm_aff_km": 137.2171961429704,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1968-bartin",
+    "year": 1968,
+    "mag": 6.5,
+    "aff_pop": 206663.0,
+    "robust_aff_km": 360.8999999999999,
+    "pm_aff_km": 287.1,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, Mersin, İstanbul, Uşak, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1969-alasehir",
+    "year": 1969,
+    "mag": 6.5,
+    "aff_pop": 1477756.0,
+    "robust_aff_km": 194.8,
+    "pm_aff_km": 38.2,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, Mersin, İstanbul, Uşak, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1970-gediz",
+    "year": 1970,
+    "mag": 7.2,
+    "aff_pop": 944883.0,
+    "robust_aff_km": 104.49080722163485,
+    "pm_aff_km": 276.4869780703008,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1971-bingol",
+    "year": 1971,
+    "mag": 6.9,
+    "aff_pop": 282299.0,
+    "robust_aff_km": 196.3,
+    "pm_aff_km": 138.8,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, Mersin, İstanbul, Uşak, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1975-lice",
+    "year": 1975,
+    "mag": 6.6,
+    "aff_pop": 282299.0,
+    "robust_aff_km": 115.9,
+    "pm_aff_km": 138.8,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1976-caldiran",
+    "year": 1976,
+    "mag": 7.5,
+    "aff_pop": 1808573.0,
+    "robust_aff_km": 465.1990160198123,
+    "pm_aff_km": 444.1990160198123,
+    "robust_lost": 1,
+    "pm_lost": 0,
+    "robust_late": 696560.0,
+    "pm_late": 696560.0,
+    "depots": "Afyonkarahisar, Ağrı, İstanbul, Mardin, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1983-erzurum",
+    "year": 1983,
+    "mag": 6.9,
+    "aff_pop": 268991.0,
+    "robust_aff_km": 408.6,
+    "pm_aff_km": 520.1,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 268991.0,
+    "depots": "Afyonkarahisar, Bitlis, Mersin, İstanbul, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1992-erzincan",
+    "year": 1992,
+    "mag": 6.7,
+    "aff_pop": 239625.0,
+    "robust_aff_km": 267.4,
+    "pm_aff_km": 349.4,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1999-izmit",
+    "year": 1999,
+    "mag": 7.6,
+    "aff_pop": 25083787.0,
+    "robust_aff_km": 359.03720498822605,
+    "pm_aff_km": 395.7110232278722,
+    "robust_lost": 1,
+    "pm_lost": 1,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "1999-duzce",
+    "year": 1999,
+    "mag": 7.2,
+    "aff_pop": 1866488.0,
+    "robust_aff_km": 189.6188365529272,
+    "pm_aff_km": 177.06821377903313,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "2002-afyon",
+    "year": 2002,
+    "mag": 6.5,
+    "aff_pop": 751808.0,
+    "robust_aff_km": 347.4,
+    "pm_aff_km": 260.5,
+    "robust_lost": 1,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "2011-van",
+    "year": 2011,
+    "mag": 7.2,
+    "aff_pop": 1112013.0,
+    "robust_aff_km": 217.7,
+    "pm_aff_km": 403.4,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "2014-imbros",
+    "year": 2014,
+    "mag": 6.9,
+    "aff_pop": 573976.0,
+    "robust_aff_km": 307.6,
+    "pm_aff_km": 307.6,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "2017-bodrum",
+    "year": 2017,
+    "mag": 6.6,
+    "aff_pop": 1099547.0,
+    "robust_aff_km": 367.0,
+    "pm_aff_km": 205.6,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "2020-elazig",
+    "year": 2020,
+    "mag": 6.7,
+    "aff_pop": 605678.0,
+    "robust_aff_km": 248.3,
+    "pm_aff_km": 157.0,
+    "robust_lost": 0,
+    "pm_lost": 0,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "2020-aegean",
+    "year": 2020,
+    "mag": 7.0,
+    "aff_pop": 4504185.0,
+    "robust_aff_km": 332.6,
+    "pm_aff_km": 478.2,
+    "robust_lost": 0,
+    "pm_lost": 1,
+    "robust_late": 0.0,
+    "pm_late": 0.0,
+    "depots": "Afyonkarahisar, İstanbul, Mardin, Muş, Kırıkkale"
+   },
+   {
+    "criterion": "worst",
+    "event": "2023-kahramanmaras",
+    "year": 2023,
+    "mag": 7.8,
+    "aff_pop": 11590794.0,
+    "robust_aff_km": 483.79400279221596,
+    "pm_aff_km": 353.04499654639704,
+    "robust_lost": 1,
+    "pm_lost": 1,
+    "robust_late": 2881172.0,
+    "pm_late": 0.0,
+    "depots": "Bitlis, İstanbul, Uşak, Kırıkkale, Osmaniye"
+   }
+  ],
+  "summary": {
+   "expected": {
+    "personkm_vs_pm_pct": 5.973554604399389,
+    "better": 6,
+    "equal": 12,
+    "worse": 15,
+    "late_vs_pm_pct": 0.06246972087142755
+   },
+   "worst": {
+    "personkm_vs_pm_pct": -5.420652943872506,
+    "better": 12,
+    "equal": 3,
+    "worse": 18,
+    "late_vs_pm_pct": 77.80243727913165
+   }
+  }
+ },
+ "cutoff": {
+  "depots": [
+   "Bitlis",
+   "Gaziantep",
+   "İstanbul",
+   "İzmir",
+   "Kırıkkale"
+  ],
+  "n_train": 24,
+  "normal_avg_km": 163.8694368667775,
+  "rows": [
+   {
+    "event": "1999-izmit",
+    "aff_pop": 25083787.0,
+    "hist1998_aff_km": 434.2984937162797,
+    "anywhere_aff_km": 362.2387079112097,
+    "pm_aff_km": 395.7110232278722,
+    "hist1998_lost": 1,
+    "anywhere_lost": 1,
+    "pm_lost": 1
+   },
+   {
+    "event": "1999-duzce",
+    "aff_pop": 1866488.0,
+    "hist1998_aff_km": 189.6188365529272,
+    "anywhere_aff_km": 189.6188365529272,
+    "pm_aff_km": 177.06821377903313,
+    "hist1998_lost": 0,
+    "anywhere_lost": 0,
+    "pm_lost": 0
+   },
+   {
+    "event": "2002-afyon",
+    "aff_pop": 751808.0,
+    "hist1998_aff_km": 329.0,
+    "anywhere_aff_km": 407.0,
+    "pm_aff_km": 260.5,
+    "hist1998_lost": 0,
+    "anywhere_lost": 1,
+    "pm_lost": 0
+   },
+   {
+    "event": "2011-van",
+    "aff_pop": 1112013.0,
+    "hist1998_aff_km": 160.1,
+    "anywhere_aff_km": 217.7,
+    "pm_aff_km": 403.4,
+    "hist1998_lost": 0,
+    "anywhere_lost": 0,
+    "pm_lost": 0
+   },
+   {
+    "event": "2014-imbros",
+    "aff_pop": 573976.0,
+    "hist1998_aff_km": 307.6,
+    "anywhere_aff_km": 307.6,
+    "pm_aff_km": 307.6,
+    "hist1998_lost": 0,
+    "anywhere_lost": 0,
+    "pm_lost": 0
+   },
+   {
+    "event": "2017-bodrum",
+    "aff_pop": 1099547.0,
+    "hist1998_aff_km": 205.6,
+    "anywhere_aff_km": 367.0,
+    "pm_aff_km": 205.6,
+    "hist1998_lost": 0,
+    "anywhere_lost": 0,
+    "pm_lost": 0
+   },
+   {
+    "event": "2020-elazig",
+    "aff_pop": 605678.0,
+    "hist1998_aff_km": 332.8,
+    "anywhere_aff_km": 202.3,
+    "pm_aff_km": 157.0,
+    "hist1998_lost": 0,
+    "anywhere_lost": 0,
+    "pm_lost": 0
+   },
+   {
+    "event": "2020-aegean",
+    "aff_pop": 4504185.0,
+    "hist1998_aff_km": 478.2,
+    "anywhere_aff_km": 332.6,
+    "pm_aff_km": 478.2,
+    "hist1998_lost": 1,
+    "anywhere_lost": 0,
+    "pm_lost": 1
+   },
+   {
+    "event": "2023-kahramanmaras",
+    "aff_pop": 11590794.0,
+    "hist1998_aff_km": 483.79400279221596,
+    "anywhere_aff_km": 474.05548794155095,
+    "pm_aff_km": 353.04499654639704,
+    "hist1998_lost": 1,
+    "anywhere_lost": 1,
+    "pm_lost": 1
+   }
+  ],
+  "hist1998_vs_pm_pct": 13.569375291124054,
+  "anywhere_vs_pm_pct": 0.22190800233958807
+ },
+ "frontier": [
+  {
+   "criterion": "expected",
+   "alpha": 0.0,
+   "depots": "Adana, Ankara, Diyarbakır, İstanbul, İzmir",
+   "normal_avg_km": 161.09545430195234,
+   "personkm": 33559119848.399998,
+   "personkm_big": 26141919065.399998,
+   "late_pop": 5833226.0,
+   "late_pct": 6.3145459505334625,
+   "events_with_loss": 6,
+   "worst_aff_km": 612.769154306687,
+   "mean_aff_km": 276.7558946101242,
+   "personkm_vs_pm_pct": 0.0,
+   "big_vs_pm_pct": 0.0,
+   "late_vs_pm_pct": 0.0
+  },
+  {
+   "criterion": "expected",
+   "alpha": 0.1,
+   "depots": "Ankara, Aydın, Bingöl, İstanbul, Kahramanmaraş",
+   "normal_avg_km": 163.08622056654448,
+   "personkm": 32910242815.4,
+   "personkm_big": 26483975747.9,
+   "late_pop": 7129848.0,
+   "late_pct": 7.718156782596647,
+   "events_with_loss": 8,
+   "worst_aff_km": 555.3,
+   "mean_aff_km": 282.5217417622822,
+   "personkm_vs_pm_pct": -1.933534121071212,
+   "big_vs_pm_pct": 1.3084604907706687,
+   "late_vs_pm_pct": 22.228214713436433
+  },
+  {
+   "criterion": "expected",
+   "alpha": 0.2,
+   "depots": "Ankara, Aydın, Bingöl, İstanbul, Kahramanmaraş",
+   "normal_avg_km": 163.08622056654448,
+   "personkm": 32910242815.4,
+   "personkm_big": 26483975747.9,
+   "late_pop": 7129848.0,
+   "late_pct": 7.718156782596647,
+   "events_with_loss": 8,
+   "worst_aff_km": 555.3,
+   "mean_aff_km": 282.5217417622822,
+   "personkm_vs_pm_pct": -1.933534121071212,
+   "big_vs_pm_pct": 1.3084604907706687,
+   "late_vs_pm_pct": 22.228214713436433
+  },
+  {
+   "criterion": "expected",
+   "alpha": 0.3,
+   "depots": "Ankara, Aydın, Bingöl, İstanbul, Kahramanmaraş",
+   "normal_avg_km": 163.08622056654448,
+   "personkm": 32910242815.4,
+   "personkm_big": 26483975747.9,
+   "late_pop": 7129848.0,
+   "late_pct": 7.718156782596647,
+   "events_with_loss": 8,
+   "worst_aff_km": 555.3,
+   "mean_aff_km": 282.5217417622822,
+   "personkm_vs_pm_pct": -1.933534121071212,
+   "big_vs_pm_pct": 1.3084604907706687,
+   "late_vs_pm_pct": 22.228214713436433
+  },
+  {
+   "criterion": "expected",
+   "alpha": 0.4,
+   "depots": "Ankara, Denizli, Erzurum, İstanbul, Kahramanmaraş",
+   "normal_avg_km": 167.62185974570883,
+   "personkm": 34813363606.2,
+   "personkm_big": 27783450530.1,
+   "late_pop": 11241408.0,
+   "late_pct": 12.16897602882084,
+   "events_with_loss": 6,
+   "worst_aff_km": 631.6,
+   "mean_aff_km": 278.77140590111685,
+   "personkm_vs_pm_pct": 3.7374155325465175,
+   "big_vs_pm_pct": 6.279307424192293,
+   "late_vs_pm_pct": 92.71339735508278
+  },
+  {
+   "criterion": "expected",
+   "alpha": 0.5,
+   "depots": "Erzurum, İstanbul, Kahramanmaraş, Uşak, Kırıkkale",
+   "normal_avg_km": 172.8031182604206,
+   "personkm": 31768441924.5,
+   "personkm_big": 24435422028.2,
+   "late_pop": 10190491.0,
+   "late_pct": 11.031344178675349,
+   "events_with_loss": 6,
+   "worst_aff_km": 631.6,
+   "mean_aff_km": 279.29566548297316,
+   "personkm_vs_pm_pct": -5.335890607349681,
+   "big_vs_pm_pct": -6.527818531343488,
+   "late_vs_pm_pct": 74.69734585973524
+  },
+  {
+   "criterion": "expected",
+   "alpha": 0.6,
+   "depots": "Erzurum, İstanbul, Kahramanmaraş, Uşak, Kırıkkale",
+   "normal_avg_km": 172.8031182604206,
+   "personkm": 31768441924.5,
+   "personkm_big": 24435422028.2,
+   "late_pop": 10190491.0,
+   "late_pct": 11.031344178675349,
+   "events_with_loss": 6,
+   "worst_aff_km": 631.6,
+   "mean_aff_km": 279.29566548297316,
+   "personkm_vs_pm_pct": -5.335890607349681,
+   "big_vs_pm_pct": -6.527818531343488,
+   "late_vs_pm_pct": 74.69734585973524
+  },
+  {
+   "criterion": "expected",
+   "alpha": 0.7,
+   "depots": "Erzurum, İstanbul, Kahramanmaraş, Uşak, Kırıkkale",
+   "normal_avg_km": 172.8031182604206,
+   "personkm": 31768441924.5,
+   "personkm_big": 24435422028.2,
+   "late_pop": 10190491.0,
+   "late_pct": 11.031344178675349,
+   "events_with_loss": 6,
+   "worst_aff_km": 631.6,
+   "mean_aff_km": 279.29566548297316,
+   "personkm_vs_pm_pct": -5.335890607349681,
+   "big_vs_pm_pct": -6.527818531343488,
+   "late_vs_pm_pct": 74.69734585973524
+  },
+  {
+   "criterion": "expected",
+   "alpha": 0.8,
+   "depots": "Adıyaman, Erzurum, Kocaeli, Uşak, Kırıkkale",
+   "normal_avg_km": 191.461459946043,
+   "personkm": 30915068828.800003,
+   "personkm_big": 23327703211.300003,
+   "late_pop": 9281774.0,
+   "late_pct": 10.047645749618955,
+   "events_with_loss": 7,
+   "worst_aff_km": 532.4737830471321,
+   "mean_aff_km": 267.3183667318263,
+   "personkm_vs_pm_pct": -7.87878535415778,
+   "big_vs_pm_pct": -10.765146380644774,
+   "late_vs_pm_pct": 59.11905350487021
+  },
+  {
+   "criterion": "expected",
+   "alpha": 0.9,
+   "depots": "Adıyaman, Erzurum, Kocaeli, Uşak, Kırıkkale",
+   "normal_avg_km": 191.461459946043,
+   "personkm": 30915068828.800003,
+   "personkm_big": 23327703211.300003,
+   "late_pop": 9281774.0,
+   "late_pct": 10.047645749618955,
+   "events_with_loss": 7,
+   "worst_aff_km": 532.4737830471321,
+   "mean_aff_km": 267.3183667318263,
+   "personkm_vs_pm_pct": -7.87878535415778,
+   "big_vs_pm_pct": -10.765146380644774,
+   "late_vs_pm_pct": 59.11905350487021
+  },
+  {
+   "criterion": "expected",
+   "alpha": 1.0,
+   "depots": "Bilecik, Diyarbakır, Erzurum, Uşak, Kırıkkale",
+   "normal_avg_km": 224.76039125765766,
+   "personkm": 30141731454.199997,
+   "personkm_big": 23541202025.6,
+   "late_pop": 7313476.0,
+   "late_pct": 7.916936573368436,
+   "events_with_loss": 5,
+   "worst_aff_km": 701.5858332607112,
+   "mean_aff_km": 254.52263631324934,
+   "personkm_vs_pm_pct": -10.183188384074771,
+   "big_vs_pm_pct": -9.948454944312656,
+   "late_vs_pm_pct": 25.37618120744851
+  },
+  {
+   "criterion": "worst",
+   "alpha": 0.0,
+   "depots": "Adana, Ankara, Diyarbakır, İstanbul, İzmir",
+   "normal_avg_km": 161.09545430195234,
+   "personkm": 33559119848.399998,
+   "personkm_big": 26141919065.399998,
+   "late_pop": 5833226.0,
+   "late_pct": 6.3145459505334625,
+   "events_with_loss": 6,
+   "worst_aff_km": 612.769154306687,
+   "mean_aff_km": 276.7558946101242,
+   "personkm_vs_pm_pct": 0.0,
+   "big_vs_pm_pct": 0.0,
+   "late_vs_pm_pct": 0.0
+  },
+  {
+   "criterion": "worst",
+   "alpha": 0.1,
+   "depots": "Bingöl, İstanbul, Manisa, Kahramanmaraş, Kırıkkale",
+   "normal_avg_km": 164.67152607075707,
+   "personkm": 30721149616.5,
+   "personkm_big": 24171442652.399998,
+   "late_pop": 5797638.0,
+   "late_pct": 6.276021459747818,
+   "events_with_loss": 8,
+   "worst_aff_km": 479.41802034998017,
+   "mean_aff_km": 281.99025426148285,
+   "personkm_vs_pm_pct": -8.456628912558639,
+   "big_vs_pm_pct": -7.537611940693423,
+   "late_vs_pm_pct": -0.6100912256785551
+  },
+  {
+   "criterion": "worst",
+   "alpha": 0.2,
+   "depots": "Bingöl, İstanbul, Manisa, Kahramanmaraş, Kırıkkale",
+   "normal_avg_km": 164.67152607075707,
+   "personkm": 30721149616.5,
+   "personkm_big": 24171442652.399998,
+   "late_pop": 5797638.0,
+   "late_pct": 6.276021459747818,
+   "events_with_loss": 8,
+   "worst_aff_km": 479.41802034998017,
+   "mean_aff_km": 281.99025426148285,
+   "personkm_vs_pm_pct": -8.456628912558639,
+   "big_vs_pm_pct": -7.537611940693423,
+   "late_vs_pm_pct": -0.6100912256785551
+  },
+  {
+   "criterion": "worst",
+   "alpha": 0.3,
+   "depots": "Bingöl, İstanbul, Manisa, Kahramanmaraş, Kırıkkale",
+   "normal_avg_km": 164.67152607075707,
+   "personkm": 30721149616.5,
+   "personkm_big": 24171442652.399998,
+   "late_pop": 5797638.0,
+   "late_pct": 6.276021459747818,
+   "events_with_loss": 8,
+   "worst_aff_km": 479.41802034998017,
+   "mean_aff_km": 281.99025426148285,
+   "personkm_vs_pm_pct": -8.456628912558639,
+   "big_vs_pm_pct": -7.537611940693423,
+   "late_vs_pm_pct": -0.6100912256785551
+  },
+  {
+   "criterion": "worst",
+   "alpha": 0.4,
+   "depots": "Adıyaman, Afyonkarahisar, İstanbul, Muş, Tokat",
+   "normal_avg_km": 194.47817538989148,
+   "personkm": 29380830898.6,
+   "personkm_big": 21374690476.0,
+   "late_pop": 4018503.0,
+   "late_pct": 4.350083786545656,
+   "events_with_loss": 5,
+   "worst_aff_km": 474.05548794155095,
+   "mean_aff_km": 281.67558574328933,
+   "personkm_vs_pm_pct": -12.450531982587766,
+   "big_vs_pm_pct": -18.23595497129986,
+   "late_vs_pm_pct": -31.110109568873213
+  },
+  {
+   "criterion": "worst",
+   "alpha": 0.5,
+   "depots": "Adıyaman, Afyonkarahisar, İstanbul, Muş, Tokat",
+   "normal_avg_km": 194.47817538989148,
+   "personkm": 29380830898.6,
+   "personkm_big": 21374690476.0,
+   "late_pop": 4018503.0,
+   "late_pct": 4.350083786545656,
+   "events_with_loss": 5,
+   "worst_aff_km": 474.05548794155095,
+   "mean_aff_km": 281.67558574328933,
+   "personkm_vs_pm_pct": -12.450531982587766,
+   "big_vs_pm_pct": -18.23595497129986,
+   "late_vs_pm_pct": -31.110109568873213
+  },
+  {
+   "criterion": "worst",
+   "alpha": 0.6,
+   "depots": "Adıyaman, Afyonkarahisar, İstanbul, Muş, Tokat",
+   "normal_avg_km": 194.47817538989148,
+   "personkm": 29380830898.6,
+   "personkm_big": 21374690476.0,
+   "late_pop": 4018503.0,
+   "late_pct": 4.350083786545656,
+   "events_with_loss": 5,
+   "worst_aff_km": 474.05548794155095,
+   "mean_aff_km": 281.67558574328933,
+   "personkm_vs_pm_pct": -12.450531982587766,
+   "big_vs_pm_pct": -18.23595497129986,
+   "late_vs_pm_pct": -31.110109568873213
+  },
+  {
+   "criterion": "worst",
+   "alpha": 0.7,
+   "depots": "Adıyaman, Afyonkarahisar, İstanbul, Muş, Tokat",
+   "normal_avg_km": 194.47817538989148,
+   "personkm": 29380830898.6,
+   "personkm_big": 21374690476.0,
+   "late_pop": 4018503.0,
+   "late_pct": 4.350083786545656,
+   "events_with_loss": 5,
+   "worst_aff_km": 474.05548794155095,
+   "mean_aff_km": 281.67558574328933,
+   "personkm_vs_pm_pct": -12.450531982587766,
+   "big_vs_pm_pct": -18.23595497129986,
+   "late_vs_pm_pct": -31.110109568873213
+  },
+  {
+   "criterion": "worst",
+   "alpha": 0.8,
+   "depots": "Adıyaman, Afyonkarahisar, İstanbul, Muş, Tokat",
+   "normal_avg_km": 194.47817538989148,
+   "personkm": 29380830898.6,
+   "personkm_big": 21374690476.0,
+   "late_pop": 4018503.0,
+   "late_pct": 4.350083786545656,
+   "events_with_loss": 5,
+   "worst_aff_km": 474.05548794155095,
+   "mean_aff_km": 281.67558574328933,
+   "personkm_vs_pm_pct": -12.450531982587766,
+   "big_vs_pm_pct": -18.23595497129986,
+   "late_vs_pm_pct": -31.110109568873213
+  },
+  {
+   "criterion": "worst",
+   "alpha": 0.9,
+   "depots": "Adıyaman, Afyonkarahisar, İstanbul, Muş, Tokat",
+   "normal_avg_km": 194.47817538989148,
+   "personkm": 29380830898.6,
+   "personkm_big": 21374690476.0,
+   "late_pop": 4018503.0,
+   "late_pct": 4.350083786545656,
+   "events_with_loss": 5,
+   "worst_aff_km": 474.05548794155095,
+   "mean_aff_km": 281.67558574328933,
+   "personkm_vs_pm_pct": -12.450531982587766,
+   "big_vs_pm_pct": -18.23595497129986,
+   "late_vs_pm_pct": -31.110109568873213
+  },
+  {
+   "criterion": "worst",
+   "alpha": 1.0,
+   "depots": "Adıyaman, Afyonkarahisar, Bilecik, Muş, Tokat",
+   "normal_avg_km": 231.94015699430403,
+   "personkm": 28840220183.5,
+   "personkm_big": 21289470526.9,
+   "late_pop": 4018503.0,
+   "late_pct": 4.350083786545656,
+   "events_with_loss": 5,
+   "worst_aff_km": 474.05548794155095,
+   "mean_aff_km": 269.3098189516186,
+   "personkm_vs_pm_pct": -14.061452404643383,
+   "big_vs_pm_pct": -18.561944616079963,
+   "late_vs_pm_pct": -31.110109568873213
+  }
+ ],
+ "sensitivity": [
+  {
+   "kind": "synthetic magnitude",
+   "value": 6.8,
+   "depots": "Adıyaman, Afyonkarahisar, İstanbul, Muş, Tokat",
+   "normal_avg_km": 194.47817538989148,
+   "personkm": 29380830898.6,
+   "personkm_big": 21374690476.0,
+   "late_pop": 4018503.0,
+   "late_pct": 4.350083786545656,
+   "events_with_loss": 5,
+   "worst_aff_km": 474.05548794155095,
+   "mean_aff_km": 281.67558574328933,
+   "personkm_vs_pm_pct": -12.450531982587766,
+   "big_vs_pm_pct": -18.23595497129986,
+   "late_vs_pm_pct": -31.110109568873213
+  },
+  {
+   "kind": "synthetic magnitude",
+   "value": 7.0,
+   "depots": "Adıyaman, Afyonkarahisar, İstanbul, Muş, Tokat",
+   "normal_avg_km": 194.47817538989148,
+   "personkm": 29380830898.6,
+   "personkm_big": 21374690476.0,
+   "late_pop": 4018503.0,
+   "late_pct": 4.350083786545656,
+   "events_with_loss": 5,
+   "worst_aff_km": 474.05548794155095,
+   "mean_aff_km": 281.67558574328933,
+   "personkm_vs_pm_pct": -12.450531982587766,
+   "big_vs_pm_pct": -18.23595497129986,
+   "late_vs_pm_pct": -31.110109568873213
+  },
+  {
+   "kind": "synthetic magnitude",
+   "value": 7.2,
+   "depots": "Bingöl, Gaziantep, İstanbul, Manisa, Kırıkkale",
+   "normal_avg_km": 164.0433386472507,
+   "personkm": 30643572519.499996,
+   "personkm_big": 24101374708.799995,
+   "late_pop": 5514808.0,
+   "late_pct": 5.969854163779964,
+   "events_with_loss": 8,
+   "worst_aff_km": 464.415054113523,
+   "mean_aff_km": 280.9038520390906,
+   "personkm_vs_pm_pct": -8.687794382184922,
+   "big_vs_pm_pct": -7.805641014705589,
+   "late_vs_pm_pct": -5.458694725697244
+  },
+  {
+   "kind": "synthetic magnitude",
+   "value": 7.5,
+   "depots": "Erzurum, Manisa, Nevşehir, Sivas, Yalova",
+   "normal_avg_km": 215.51384582044676,
+   "personkm": 29327368355.000004,
+   "personkm_big": 23111484994.7,
+   "late_pop": 736074.0,
+   "late_pct": 0.7968100491894139,
+   "events_with_loss": 5,
+   "worst_aff_km": 437.8,
+   "mean_aff_km": 264.4337622161694,
+   "personkm_vs_pm_pct": -12.609840521791138,
+   "big_vs_pm_pct": -11.592240275546228,
+   "late_vs_pm_pct": -87.38135638838611
+  },
+  {
+   "kind": "footprint factor",
+   "value": 1.0,
+   "depots": "Adıyaman, Afyonkarahisar, İstanbul, Muş, Tokat",
+   "normal_avg_km": 194.47817538989148,
+   "personkm": 23946083995.200005,
+   "personkm_big": 16509993014.000002,
+   "late_pop": 4365450.0,
+   "late_pct": 6.278308711980472,
+   "events_with_loss": 4,
+   "worst_aff_km": 474.05548794155095,
+   "mean_aff_km": 287.9655537642694,
+   "personkm_vs_pm_pct": 3.4452231060972505,
+   "big_vs_pm_pct": 1.5714432879944118,
+   "late_vs_pm_pct": 95.04175876022522
+  },
+  {
+   "kind": "footprint factor",
+   "value": 1.3,
+   "depots": "Adıyaman, Afyonkarahisar, İstanbul, Muş, Tokat",
+   "normal_avg_km": 194.47817538989148,
+   "personkm": 29380830898.6,
+   "personkm_big": 21374690476.0,
+   "late_pop": 4018503.0,
+   "late_pct": 4.350083786545656,
+   "events_with_loss": 5,
+   "worst_aff_km": 474.05548794155095,
+   "mean_aff_km": 281.67558574328933,
+   "personkm_vs_pm_pct": -12.450531982587766,
+   "big_vs_pm_pct": -18.23595497129986,
+   "late_vs_pm_pct": -31.110109568873213
+  },
+  {
+   "kind": "footprint factor",
+   "value": 1.6,
+   "depots": "Afyonkarahisar, İstanbul, Malatya, Muş, Tokat",
+   "normal_avg_km": 204.81307393954813,
+   "personkm": 41453017300.7,
+   "personkm_big": 32462625131.2,
+   "late_pop": 17983250.0,
+   "late_pct": 17.194167690895632,
+   "events_with_loss": 6,
+   "worst_aff_km": 998.328844209016,
+   "mean_aff_km": 305.5986052967635,
+   "personkm_vs_pm_pct": 8.233523877313488,
+   "big_vs_pm_pct": 7.010190968964047,
+   "late_vs_pm_pct": 156.0328403147809
+  },
+  {
+   "kind": "depots: p-median",
+   "value": 3.0,
+   "depots": "Adıyaman, Ankara, İstanbul",
+   "normal_avg_km": 247.47790060299093,
+   "personkm": 40155973451.399994,
+   "personkm_big": 29239682223.899998,
+   "late_pop": 19219401.0,
+   "late_pct": 20.805261232160177,
+   "events_with_loss": 4,
+   "worst_aff_km": 714.9,
+   "mean_aff_km": 395.59616522447914,
+   "personkm_vs_pm_pct": 19.65740946961847,
+   "big_vs_pm_pct": 11.8497924760238,
+   "late_vs_pm_pct": 229.4815081740361
+  },
+  {
+   "kind": "depots: quake-anywhere worst",
+   "value": 3.0,
+   "depots": "Bingöl, Eskişehir, Kayseri",
+   "normal_avg_km": 294.455095076709,
+   "personkm": 40998655937.4,
+   "personkm_big": 30941735691.199997,
+   "late_pop": 32502484.0,
+   "late_pct": 35.18437803103783,
+   "events_with_loss": 4,
+   "worst_aff_km": 732.9426030407609,
+   "mean_aff_km": 351.7829410953397,
+   "personkm_vs_pm_pct": 22.16844816731598,
+   "big_vs_pm_pct": 18.36061313552444,
+   "late_vs_pm_pct": 457.19569240074014
+  },
+  {
+   "kind": "depots: p-median",
+   "value": 4.0,
+   "depots": "Adıyaman, Ankara, İstanbul, İzmir",
+   "normal_avg_km": 196.90290343948598,
+   "personkm": 36833387096.1,
+   "personkm_big": 28767299078.199997,
+   "late_pop": 17020307.0,
+   "late_pct": 18.424712267909104,
+   "events_with_loss": 5,
+   "worst_aff_km": 714.9,
+   "mean_aff_km": 326.0537690749613,
+   "personkm_vs_pm_pct": 9.756713711477483,
+   "big_vs_pm_pct": 10.042797570568585,
+   "late_vs_pm_pct": 191.78206021847944
+  },
+  {
+   "kind": "depots: quake-anywhere worst",
+   "value": 4.0,
+   "depots": "Afyonkarahisar, Bingöl, İstanbul, Sivas",
+   "normal_avg_km": 229.0172663696888,
+   "personkm": 30018053361.6,
+   "personkm_big": 21711280888.3,
+   "late_pop": 2518676.0,
+   "late_pct": 2.726500796729943,
+   "events_with_loss": 5,
+   "worst_aff_km": 473.6,
+   "mean_aff_km": 303.6067661036635,
+   "personkm_vs_pm_pct": -10.551726334887256,
+   "big_vs_pm_pct": -16.948404461109924,
+   "late_vs_pm_pct": -56.8219026658662
+  },
+  {
+   "kind": "depots: p-median",
+   "value": 5.0,
+   "depots": "Adana, Ankara, Diyarbakır, İstanbul, İzmir",
+   "normal_avg_km": 161.09545430195234,
+   "personkm": 33559119848.399998,
+   "personkm_big": 26141919065.399998,
+   "late_pop": 5833226.0,
+   "late_pct": 6.3145459505334625,
+   "events_with_loss": 6,
+   "worst_aff_km": 612.769154306687,
+   "mean_aff_km": 276.7558946101242,
+   "personkm_vs_pm_pct": 0.0,
+   "big_vs_pm_pct": 0.0,
+   "late_vs_pm_pct": 0.0
+  },
+  {
+   "kind": "depots: quake-anywhere worst",
+   "value": 5.0,
+   "depots": "Adıyaman, Afyonkarahisar, İstanbul, Muş, Tokat",
+   "normal_avg_km": 194.47817538989148,
+   "personkm": 29380830898.6,
+   "personkm_big": 21374690476.0,
+   "late_pop": 4018503.0,
+   "late_pct": 4.350083786545656,
+   "events_with_loss": 5,
+   "worst_aff_km": 474.05548794155095,
+   "mean_aff_km": 281.67558574328933,
+   "personkm_vs_pm_pct": -12.450531982587766,
+   "big_vs_pm_pct": -18.23595497129986,
+   "late_vs_pm_pct": -31.110109568873213
+  },
+  {
+   "kind": "depots: p-median",
+   "value": 6.0,
+   "depots": "Adana, Ankara, Diyarbakır, İstanbul, İzmir, Ordu",
+   "normal_avg_km": 140.23977794356398,
+   "personkm": 33047350094.6,
+   "personkm_big": 25993573078.8,
+   "late_pop": 5313636.0,
+   "late_pct": 5.752082755992795,
+   "events_with_loss": 6,
+   "worst_aff_km": 612.769154306687,
+   "mean_aff_km": 266.9962844865786,
+   "personkm_vs_pm_pct": -1.5249796660695147,
+   "big_vs_pm_pct": -0.5674640267567033,
+   "late_vs_pm_pct": -8.907421039404273
+  },
+  {
+   "kind": "depots: quake-anywhere worst",
+   "value": 6.0,
+   "depots": "Afyonkarahisar, Erzurum, Gaziantep, İstanbul, Kırıkkale, Batman",
+   "normal_avg_km": 164.9078255283338,
+   "personkm": 28287238116.299995,
+   "personkm_big": 20094463540.2,
+   "late_pop": 3424518.0,
+   "late_pct": 3.707086999445753,
+   "events_with_loss": 6,
+   "worst_aff_km": 417.4130772231825,
+   "mean_aff_km": 273.2988824152027,
+   "personkm_vs_pm_pct": -15.709237178791359,
+   "big_vs_pm_pct": -23.133173620769398,
+   "late_vs_pm_pct": -41.292896932160694
+  },
+  {
+   "kind": "depots: p-median",
+   "value": 7.0,
+   "depots": "Adana, Ankara, Antalya, Diyarbakır, İstanbul, İzmir, Ordu",
+   "normal_avg_km": 122.85118431214327,
+   "personkm": 32956815976.1,
+   "personkm_big": 25993573078.8,
+   "late_pop": 5313636.0,
+   "late_pct": 5.752082755992795,
+   "events_with_loss": 6,
+   "worst_aff_km": 612.769154306687,
+   "mean_aff_km": 266.3871935774876,
+   "personkm_vs_pm_pct": -1.7947546747973386,
+   "big_vs_pm_pct": -0.5674640267567033,
+   "late_vs_pm_pct": -8.907421039404273
+  },
+  {
+   "kind": "depots: quake-anywhere worst",
+   "value": 7.0,
+   "depots": "Adana, Balıkesir, Erzurum, İstanbul, Konya, Kırıkkale, Batman",
+   "normal_avg_km": 148.01321038982317,
+   "personkm": 24295609596.0,
+   "personkm_big": 17284649019.5,
+   "late_pop": 1846987.0,
+   "late_pct": 1.9993883798669807,
+   "events_with_loss": 7,
+   "worst_aff_km": 380.44779629419696,
+   "mean_aff_km": 248.90389931790526,
+   "personkm_vs_pm_pct": -27.603555439615192,
+   "big_vs_pm_pct": -33.88148369575129,
+   "late_vs_pm_pct": -68.33678311109496
+  },
+  {
+   "kind": "depots: p-median",
+   "value": 8.0,
+   "depots": "Adana, Ankara, Antalya, Bitlis, İstanbul, İzmir, Ordu, Şanlıurfa",
+   "normal_avg_km": 112.96609983152014,
+   "personkm": 31905695696.1,
+   "personkm_big": 25222231367.699997,
+   "late_pop": 5413410.0,
+   "late_pct": 5.860089458916447,
+   "events_with_loss": 6,
+   "worst_aff_km": 506.2235468079235,
+   "mean_aff_km": 245.76617437680707,
+   "personkm_vs_pm_pct": -4.926899631960491,
+   "big_vs_pm_pct": -3.518057321649537,
+   "late_vs_pm_pct": -7.196978138683463
+  },
+  {
+   "kind": "depots: quake-anywhere worst",
+   "value": 8.0,
+   "depots": "Adana, Erzurum, İstanbul, İzmir, Konya, Kütahya, Kırıkkale, Batman",
+   "normal_avg_km": 128.53766035140387,
+   "personkm": 28144720564.799995,
+   "personkm_big": 21588444620.6,
+   "late_pop": 1846987.0,
+   "late_pct": 1.9993883798669807,
+   "events_with_loss": 7,
+   "worst_aff_km": 434.0574190013653,
+   "mean_aff_km": 233.99216532877492,
+   "personkm_vs_pm_pct": -16.133913249390975,
+   "big_vs_pm_pct": -17.41828682664207,
+   "late_vs_pm_pct": -68.33678311109496
+  },
+  {
+   "kind": "depots: p-median",
+   "value": 9.0,
+   "depots": "Adana, Ankara, Antalya, Bitlis, Bursa, İstanbul, İzmir, Ordu, Şanlıurfa",
+   "normal_avg_km": 103.57938784048281,
+   "personkm": 31146662470.399994,
+   "personkm_big": 25222231367.699997,
+   "late_pop": 5413410.0,
+   "late_pct": 5.860089458916447,
+   "events_with_loss": 6,
+   "worst_aff_km": 506.2235468079235,
+   "mean_aff_km": 234.67436605319193,
+   "personkm_vs_pm_pct": -7.188678931086512,
+   "big_vs_pm_pct": -3.518057321649537,
+   "late_vs_pm_pct": -7.196978138683463
+  },
+  {
+   "kind": "depots: quake-anywhere worst",
+   "value": 9.0,
+   "depots": "Adana, Amasya, Ankara, Balıkesir, Bitlis, Denizli, Erzurum, Gaziantep, İstanbul",
+   "normal_avg_km": 121.39173656423665,
+   "personkm": 25192187595.600002,
+   "personkm_big": 19519155210.800003,
+   "late_pop": 3228119.0,
+   "late_pct": 3.4944824286407092,
+   "events_with_loss": 8,
+   "worst_aff_km": 495.6676763645355,
+   "mean_aff_km": 214.6332683058339,
+   "personkm_vs_pm_pct": -24.931918031810085,
+   "big_vs_pm_pct": -25.333885542341527,
+   "late_vs_pm_pct": -44.6597988831566
+  },
+  {
+   "kind": "depots: p-median",
+   "value": 10.0,
+   "depots": "Adana, Ankara, Antalya, Bitlis, Bursa, İstanbul, İzmir, Konya, Ordu, Şanlıurfa",
+   "normal_avg_km": 95.03276486892513,
+   "personkm": 28275241069.0,
+   "personkm_big": 22374040833.5,
+   "late_pop": 2689601.0,
+   "late_pct": 2.9115294183871416,
+   "events_with_loss": 6,
+   "worst_aff_km": 443.56620429972276,
+   "mean_aff_km": 223.49953765944298,
+   "personkm_vs_pm_pct": -15.744986171477072,
+   "big_vs_pm_pct": -14.413166158436141,
+   "late_vs_pm_pct": -53.891705893102724
+  },
+  {
+   "kind": "depots: quake-anywhere worst",
+   "value": 10.0,
+   "depots": "Adana, Amasya, Ankara, Bilecik, Bitlis, Denizli, Erzurum, Gaziantep, İstanbul, İzmir",
+   "normal_avg_km": 105.90786686891194,
+   "personkm": 27724616080.8,
+   "personkm_big": 22762649765.5,
+   "late_pop": 3228119.0,
+   "late_pct": 3.4944824286407092,
+   "events_with_loss": 7,
+   "worst_aff_km": 495.6676763645355,
+   "mean_aff_km": 204.3842288562102,
+   "personkm_vs_pm_pct": -17.385747284067023,
+   "big_vs_pm_pct": -12.926630563907649,
+   "late_vs_pm_pct": -44.6597988831566
+  }
+ ],
+ "bootstrap": {
+  "B": 40,
+  "rows": [
+   {
+    "province": "İstanbul",
+    "selected_pct": 85.0
+   },
+   {
+    "province": "Afyonkarahisar",
+    "selected_pct": 65.0
+   },
+   {
+    "province": "Muş",
+    "selected_pct": 47.5
+   },
+   {
+    "province": "Tokat",
+    "selected_pct": 35.0
+   },
+   {
+    "province": "Kahramanmaraş",
+    "selected_pct": 30.0
+   },
+   {
+    "province": "Adıyaman",
+    "selected_pct": 15.0
+   },
+   {
+    "province": "Çorum",
+    "selected_pct": 15.0
+   },
+   {
+    "province": "Uşak",
+    "selected_pct": 15.0
+   },
+   {
+    "province": "Erzurum",
+    "selected_pct": 15.0
+   },
+   {
+    "province": "Erzincan",
+    "selected_pct": 12.5
+   },
+   {
+    "province": "Kırıkkale",
+    "selected_pct": 10.0
+   },
+   {
+    "province": "Kocaeli",
+    "selected_pct": 10.0
+   },
+   {
+    "province": "Gaziantep",
+    "selected_pct": 10.0
+   },
+   {
+    "province": "Ağrı",
+    "selected_pct": 10.0
+   },
+   {
+    "province": "Bingöl",
+    "selected_pct": 10.0
+   },
+   {
+    "province": "Osmaniye",
+    "selected_pct": 10.0
+   },
+   {
+    "province": "Adana",
+    "selected_pct": 7.5
+   },
+   {
+    "province": "Manisa",
+    "selected_pct": 7.5
+   },
+   {
+    "province": "Malatya",
+    "selected_pct": 7.5
+   },
+   {
+    "province": "Şanlıurfa",
+    "selected_pct": 7.5
+   },
+   {
+    "province": "Ankara",
+    "selected_pct": 7.5
+   },
+   {
+    "province": "Kütahya",
+    "selected_pct": 7.5
+   },
+   {
+    "province": "Yozgat",
+    "selected_pct": 5.0
+   },
+   {
+    "province": "Amasya",
+    "selected_pct": 5.0
+   },
+   {
+    "province": "Kayseri",
+    "selected_pct": 5.0
+   },
+   {
+    "province": "Samsun",
+    "selected_pct": 5.0
+   },
+   {
+    "province": "Siirt",
+    "selected_pct": 5.0
+   },
+   {
+    "province": "Burdur",
+    "selected_pct": 2.5
+   },
+   {
+    "province": "Bitlis",
+    "selected_pct": 2.5
+   },
+   {
+    "province": "Bursa",
+    "selected_pct": 2.5
+   },
+   {
+    "province": "Kırşehir",
+    "selected_pct": 2.5
+   },
+   {
+    "province": "Diyarbakır",
+    "selected_pct": 2.5
+   },
+   {
+    "province": "Hatay",
+    "selected_pct": 2.5
+   },
+   {
+    "province": "İzmir",
+    "selected_pct": 2.5
+   },
+   {
+    "province": "Mardin",
+    "selected_pct": 2.5
+   },
+   {
+    "province": "Nevşehir",
+    "selected_pct": 2.5
+   },
+   {
+    "province": "Ordu",
+    "selected_pct": 2.5
+   },
+   {
+    "province": "Sivas",
+    "selected_pct": 2.5
+   },
+   {
+    "province": "Aksaray",
+    "selected_pct": 2.5
+   },
+   {
+    "province": "Bayburt",
+    "selected_pct": 2.5
+   },
+   {
+    "province": "Yalova",
+    "selected_pct": 2.5
+   }
+  ]
+ },
+ "afad": [
+  {
+   "key": "afad",
+   "label": "AFAD as reported (27)",
+   "group": "afad",
+   "depots": [
+    "Adana",
+    "Adıyaman",
+    "Afyonkarahisar",
+    "Aksaray",
+    "Ankara",
+    "Antalya",
+    "Bursa",
+    "Denizli",
+    "Diyarbakır",
+    "Düzce",
+    "Elazığ",
+    "Erzincan",
+    "Erzurum",
+    "Manisa",
+    "Kahramanmaraş",
+    "Kastamonu",
+    "Kırıkkale",
+    "Kocaeli",
+    "Muğla",
+    "Muş",
+    "Samsun",
+    "Sivas",
+    "Tekirdağ",
+    "Van",
+    "Balıkesir",
+    "Hatay",
+    "Yalova"
+   ],
+   "normal_avg_km": 64.08109836425538,
+   "normal_max_h": 3.579,
+   "pct_pop_within_radius": 99.33366064146509,
+   "hist": {
+    "personkm": 16018505490.5,
+    "personkm_big": 12072628187.7,
+    "late_pop": 0.0,
+    "late_pct": 0.0,
+    "events_with_loss": 22,
+    "worst_aff_km": 288.4,
+    "mean_aff_km": 159.06920217957807,
+    "personkm_vs_pm_pct": -52.26780212692701,
+    "big_vs_pm_pct": -53.818890810970856,
+    "late_vs_pm_pct": -100.0
+   },
+   "q2023": {
+    "lost": 6,
+    "aff_km": 342.13133515479007,
+    "max_h": 5.668,
+    "late_pct": 0.0
+   }
+  },
+  {
+   "key": "pm27",
+   "label": "p-median (27)",
+   "group": "afad",
+   "depots": [
+    "Adana",
+    "Ankara",
+    "Antalya",
+    "Aydın",
+    "Balıkesir",
+    "Bursa",
+    "Denizli",
+    "Diyarbakır",
+    "Erzurum",
+    "Gaziantep",
+    "Hatay",
+    "İstanbul",
+    "İzmir",
+    "Kayseri",
+    "Kocaeli",
+    "Konya",
+    "Kütahya",
+    "Malatya",
+    "Ordu",
+    "Samsun",
+    "Siirt",
+    "Tekirdağ",
+    "Tokat",
+    "Trabzon",
+    "Şanlıurfa",
+    "Van",
+    "Karabük"
+   ],
+   "normal_avg_km": 31.748261287832822,
+   "normal_max_h": 3.112,
+   "pct_pop_within_radius": 100.0,
+   "hist": {
+    "personkm": 17734741592.6,
+    "personkm_big": 13983051309.1,
+    "late_pop": 0.0,
+    "late_pct": 0.0,
+    "events_with_loss": 16,
+    "worst_aff_km": 294.1,
+    "mean_aff_km": 156.92667042688484,
+    "personkm_vs_pm_pct": -47.153734446210336,
+    "big_vs_pm_pct": -46.51099915764334,
+    "late_vs_pm_pct": -100.0
+   },
+   "q2023": {
+    "lost": 6,
+    "aff_km": 319.333534555338,
+    "max_h": 5.197,
+    "late_pct": 0.0
+   }
+  },
+  {
+   "key": "any27",
+   "label": "quake-anywhere worst case (27)",
+   "group": "afad",
+   "depots": [
+    "Adana",
+    "Ankara",
+    "Antalya",
+    "Aydın",
+    "Bitlis",
+    "Burdur",
+    "Bursa",
+    "Çankırı",
+    "Diyarbakır",
+    "Elazığ",
+    "Erzurum",
+    "Gaziantep",
+    "Hatay",
+    "İstanbul",
+    "İzmir",
+    "Kars",
+    "Kayseri",
+    "Konya",
+    "Ordu",
+    "Sakarya",
+    "Samsun",
+    "Sivas",
+    "Tekirdağ",
+    "Trabzon",
+    "Şanlıurfa",
+    "Van",
+    "Aksaray"
+   ],
+   "normal_avg_km": 37.048102038735976,
+   "normal_max_h": 3.362,
+   "pct_pop_within_radius": 100.0,
+   "hist": {
+    "personkm": 17644197779.4,
+    "personkm_big": 13518756710.099998,
+    "late_pop": 0.0,
+    "late_pct": 0.0,
+    "events_with_loss": 17,
+    "worst_aff_km": 269.111250687399,
+    "mean_aff_km": 158.883805210179,
+    "personkm_vs_pm_pct": -47.42353834335966,
+    "big_vs_pm_pct": -48.287053156733705,
+    "late_vs_pm_pct": -100.0
+   },
+   "q2023": {
+    "lost": 6,
+    "aff_km": 311.42242090229877,
+    "max_h": 5.197,
+    "late_pct": 0.0
+   }
+  }
+ ]
+}
