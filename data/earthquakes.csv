@@ -1,0 +1,35 @@
+event,date,name,lat,lon,mag,mag_type,deaths,source
+1939-dikili,1939-09-22,Dikili,39.1,26.8,6.6,Ms,60,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1939-erzincan,1939-12-27,Erzincan,39.77,39.58,7.8,Mw,32700,https://en.wikipedia.org/wiki/1939_Erzincan_earthquake
+1942-niksar-erbaa,1942-12-20,Niksar-Erbaa,40.87,36.47,7.0,Ms,3000,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1943-adapazari-hendek,1943-06-20,Adapazarı-Hendek,40.6,30.5,6.6,Ms,336,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1943-tosya-ladik,1943-11-26,Tosya-Ladik,40.87,33.65,7.5,Mw,2824,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1944-bolu-gerede,1944-02-01,Bolu-Gerede,40.8,32.2,7.5,unspecified,3959,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1944-edremit,1944-10-06,Gulf of Edremit-Ayvacık,39.37,26.53,6.8,Ms,30,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1949-karliova,1949-08-17,Karlıova,39.54,40.57,6.8,unspecified,450,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1951-kursunlu,1951-08-13,Kurşunlu,40.88,32.87,6.9,unspecified,50,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1953-yenice-gonen,1953-03-18,Yenice-Gönen,40.02,27.53,7.2,Ms,265,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1955-soke,1955-07-16,Söke,37.55,27.05,6.8,Ms,23,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1957-fethiye,1957-04-25,Fethiye,36.5,28.6,7.1,Ms,67,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1957-abant,1957-05-26,Abant,40.67,31.0,7.1,unspecified,52,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1964-manyas,1964-10-06,Manyas,40.1,27.93,7.0,Ms,23,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1966-varto,1966-08-19,Varto,39.17,41.56,6.8,Mw,2394,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1967-mudurnu,1967-07-22,Mudurnu,40.67,30.69,7.2,unspecified,89,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1968-bartin,1968-09-03,Bartın,41.79,32.31,6.5,Ms,29,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1969-alasehir,1969-03-28,Alaşehir,38.5,28.4,6.5,Ms,53,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1970-gediz,1970-03-28,Gediz,39.2,29.5,7.2,Ms,1086,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1971-bingol,1971-05-22,Bingöl,38.83,40.52,6.9,Mw,755,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1975-lice,1975-09-06,Lice,38.5,40.7,6.6,Ms,2311,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1976-caldiran,1976-11-24,Çaldıran-Muradiye,39.12,44.03,7.5,Ms,4000,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1983-erzurum,1983-10-30,Erzurum,40.33,42.19,6.9,Ms,1342,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1992-erzincan,1992-03-13,Erzincan,39.70,39.69,6.7,Mw,498,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+1999-izmit,1999-08-17,İzmit,40.748,29.864,7.6,Mw,17127,https://en.wikipedia.org/wiki/1999_%C4%B0zmit_earthquake
+1999-duzce,1999-11-12,Düzce,40.82,31.2,7.2,Mw,894,https://en.wikipedia.org/wiki/1999_D%C3%BCzce_earthquake
+2002-afyon,2002-02-03,Afyon,38.573,31.271,6.5,Mw,44,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+2011-van,2011-10-23,Van,38.63,43.49,7.2,Mw,604,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+2014-imbros,2014-05-24,Aegean Sea (Gökçeada),40.31,25.45,6.9,Mw,0,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+2017-bodrum,2017-07-21,Aegean Sea (Bodrum-Kos),36.92,27.41,6.6,Mw,2,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+2020-elazig,2020-01-24,Elazığ,38.390,39.081,6.7,Mw,41,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+2020-aegean,2020-10-30,Aegean Sea (Samos-İzmir),37.918,26.790,7.0,Mw,117,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+2023-kahramanmaras,2023-02-06,Kahramanmaraş (Pazarcık shock),37.112,37.119,7.8,Mw,53537,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
+2023-kahramanmaras,2023-02-06,Kahramanmaraş (Elbistan shock),38.036,37.229,7.6,Mw,,https://en.wikipedia.org/wiki/List_of_earthquakes_in_Turkey
