@@ -3,9 +3,20 @@ from itertools import combinations
 import numpy as np
 import pytest
 
-from facloc import (EARTHQUAKE_2023, covered_population, disaster_cost, haversine_matrix,
-                    load_network, map_svg, max_distance, mclp, p_center, p_median,
-                    scenario_p_median, weighted_distance)
+from facloc import (
+    EARTHQUAKE_2023,
+    covered_population,
+    disaster_cost,
+    haversine_matrix,
+    load_network,
+    map_svg,
+    max_distance,
+    mclp,
+    p_center,
+    p_median,
+    scenario_p_median,
+    weighted_distance,
+)
 
 
 @pytest.fixture(scope="module")

@@ -33,7 +33,7 @@ class Network:
     def index(self, name: str) -> int:
         return self.names.index(name)
 
-    def subset(self, idx) -> "Network":
+    def subset(self, idx) -> Network:
         idx = list(idx)
         sub = np.ix_(idx, idx)
         return Network([self.names[i] for i in idx], self.lat[idx], self.lon[idx],
@@ -49,7 +49,9 @@ def haversine_matrix(lat: np.ndarray, lon: np.ndarray) -> np.ndarray:
 
 
 def _road_matrix(fname: str, names: list[str]) -> np.ndarray:
-    """OSRM table (rows = origin depot, cols = destination) -> dist[i, j] = depot j to province i."""
+    """OSRM table (rows = origin depot, cols = destination).
+
+    Returns dist[i, j] = depot j to province i."""
     m = pd.read_csv(DATA_DIR / fname, index_col=0)
     return m.loc[names, names].to_numpy(float).T
 
@@ -68,3 +70,12 @@ def load_network(path: Path = DATA, distance: str = "road",
     else:
         raise ValueError(f"unknown distance {distance!r}")
     return Network(names, lat, lon, df["population"].to_numpy(float), dist, hours)
+
+
+def load_afad_depots(active_regional_only: bool = True) -> list[str]:
+    """AFAD regional logistics depots, read off the depot maps in AFAD's 2024 and 2025 annual
+    activity reports (data/afad_depots_verified.csv, one source URL per row)."""
+    df = pd.read_csv(DATA_DIR / "afad_depots_verified.csv")
+    if active_regional_only:
+        df = df[(df["type"] == "bölge lojistik deposu") & (df["status"] == "active")]
+    return df["province"].tolist()

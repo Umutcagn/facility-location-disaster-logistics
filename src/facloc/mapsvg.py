@@ -1,4 +1,6 @@
-"""Dependency-free SVG map: provinces as dots sized by population, depots as stars, assignment lines."""
+"""Dependency-free SVG map.
+
+Provinces are dots sized by population, depots are stars, plus assignment lines."""
 from __future__ import annotations
 
 import numpy as np
@@ -30,7 +32,8 @@ def map_svg(net: Network, open_sites, assign=None, title: str = "", affected=(),
         x, y = xy(i)
         r = 2 + 10 * np.sqrt(net.demand[i]) / rmax
         fill = "#e15759" if net.names[i] in aff or i in aff else "#4e79a7"
-        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{fill}" fill-opacity="0.55">'
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{fill}" '
+                   f'fill-opacity="0.55">'
                    f'<title>{net.names[i]}: {int(net.demand[i]):,}</title></circle>')
     for j in open_sites:
         x, y = xy(j)

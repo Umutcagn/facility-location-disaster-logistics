@@ -36,7 +36,8 @@ def _solver(time_limit: float):
 
 
 def _status(code) -> str:
-    return {pywraplp.Solver.OPTIMAL: "OPTIMAL", pywraplp.Solver.FEASIBLE: "FEASIBLE"}.get(code, "FAILED")
+    names = {pywraplp.Solver.OPTIMAL: "OPTIMAL", pywraplp.Solver.FEASIBLE: "FEASIBLE"}
+    return names.get(code, "FAILED")
 
 
 def assign_nearest(net: Network, open_sites, dist: np.ndarray | None = None) -> np.ndarray:
@@ -143,7 +144,8 @@ def scenario_p_median(net: Network, p: int, affected, surge: float = 3.0,
     s.Minimize((1 - disaster_weight) * normal + disaster_weight * disaster)
     st = _status(s.Solve())
     opened = [j for j in range(n) if y[j].solution_value() > 0.5]
-    return Solution("scenario-p-median", opened, assign_nearest(net, opened), s.Objective().Value(), st)
+    return Solution("scenario-p-median", opened, assign_nearest(net, opened),
+                    s.Objective().Value(), st)
 
 
 def disaster_cost(net: Network, open_sites, affected, surge: float = 3.0) -> tuple[float, float]:

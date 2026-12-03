@@ -53,7 +53,7 @@ def robust_p_median(net: Network, p: int, scenarios: list[Scenario], alpha: floa
     tot = sum(s.weight for s in scenarios) or 1.0
     coef_w = [1 - alpha] + [alpha * s.weight / tot for s in scenarios]
 
-    cols_c, rows, cols, vals, lo, hi = [], [], [], [], [], []
+    rows, cols, vals = [], [], []
     nvar = n                                    # y_0..y_{n-1}
     r = 0
     blocks = []
@@ -74,29 +74,48 @@ def robust_p_median(net: Network, p: int, scenarios: list[Scenario], alpha: floa
         raise ValueError(criterion)
 
     c = np.zeros(nvar)
-    for k, (usable, wn, idx) in enumerate(blocks):
+    for k, (_usable, wn, idx) in enumerate(blocks):
+        weight = coef_w[k] if (criterion == "expected" or k == 0) else 0.0
         for (i, j), v in idx.items():
-            c[v] = (coef_w[k] if (criterion == "expected" or k == 0) else 0.0) * wn[i] * net.dist[i, j]
+            c[v] = weight * wn[i] * net.dist[i, j]
     if z is not None:
         c[z] = alpha
 
     b_lo, b_hi = [], []
     # sum_j y_j = p
-    rows += [r] * n; cols += list(range(n)); vals += [1.0] * n
-    b_lo.append(p); b_hi.append(p); r += 1
+    rows += [r] * n
+    cols += list(range(n))
+    vals += [1.0] * n
+    b_lo.append(p)
+    b_hi.append(p)
+    r += 1
     for k, (usable, wn, idx) in enumerate(blocks):
         for i in range(n):                      # each province assigned once
             for j in usable:
-                rows.append(r); cols.append(idx[i, j]); vals.append(1.0)
-            b_lo.append(1); b_hi.append(1); r += 1
-        for (i, j), v in idx.items():           # x_ij <= y_j
-            rows += [r, r]; cols += [v, j]; vals += [1.0, -1.0]
-            b_lo.append(-np.inf); b_hi.append(0); r += 1
+                rows.append(r)
+                cols.append(idx[i, j])
+                vals.append(1.0)
+            b_lo.append(1)
+            b_hi.append(1)
+            r += 1
+        for (_i, j), v in idx.items():          # x_ij <= y_j
+            rows += [r, r]
+            cols += [v, j]
+            vals += [1.0, -1.0]
+            b_lo.append(-np.inf)
+            b_hi.append(0)
+            r += 1
         if z is not None and k > 0:             # cost_s <= z
             for (i, j), v in idx.items():
-                rows.append(r); cols.append(v); vals.append(wn[i] * net.dist[i, j])
-            rows.append(r); cols.append(z); vals.append(-1.0)
-            b_lo.append(-np.inf); b_hi.append(0); r += 1
+                rows.append(r)
+                cols.append(v)
+                vals.append(wn[i] * net.dist[i, j])
+            rows.append(r)
+            cols.append(z)
+            vals.append(-1.0)
+            b_lo.append(-np.inf)
+            b_hi.append(0)
+            r += 1
 
     A = coo_matrix((vals, (rows, cols)), shape=(r, nvar)).tocsr()
     lb, ub = np.zeros(nvar), np.ones(nvar)
@@ -171,7 +190,8 @@ def robust_local_search(net: Network, p: int, scenarios: list[Scenario], alpha: 
             outside = np.setdiff1d(free, cur)
             movable = np.arange(len(fixed), p)
             cand = np.repeat(cur[None], len(movable) * len(outside), axis=0)
-            cand[np.arange(len(cand)), np.repeat(movable, len(outside))] = np.tile(outside, len(movable))
+            swap_pos = np.repeat(movable, len(outside))
+            cand[np.arange(len(cand)), swap_pos] = np.tile(outside, len(movable))
             vals = f(cand)
             k = int(vals.argmin())
             if vals[k] >= val - 1e-9:
@@ -187,7 +207,8 @@ def robust_local_search(net: Network, p: int, scenarios: list[Scenario], alpha: 
 def robust_objective(net: Network, open_sites, scenarios: list[Scenario], alpha: float = 0.5,
                      criterion: str = "expected", surge: float = SURGE,
                      scope: str = "all") -> float:
-    return float(_Objective(net, scenarios, alpha, criterion, surge, scope)(np.array([list(open_sites)]))[0])
+    f = _Objective(net, scenarios, alpha, criterion, surge, scope)
+    return float(f(np.array([list(open_sites)]))[0])
 
 
 @dataclass
@@ -222,6 +243,7 @@ def evaluate(net: Network, open_sites, scen: Scenario, surge: float = SURGE,
         float(net.demand[ai][t[ai] > hours].sum()))
 
 
-def expected_cost(net: Network, open_sites, scenarios: list[Scenario], surge: float = SURGE) -> float:
+def expected_cost(net: Network, open_sites, scenarios: list[Scenario],
+                  surge: float = SURGE) -> float:
     tot = sum(s.weight for s in scenarios)
     return sum(s.weight * evaluate(net, open_sites, s, surge).avg_km for s in scenarios) / tot

@@ -29,7 +29,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from facloc import (EARTHQUAKE_2023, K_FOOTPRINT, Scenario, covered_population, evaluate,  # noqa: E402
-                    footprint, historical_scenarios, jaccard, load_network, map_svg, mclp,
+                    footprint, load_afad_depots, historical_scenarios, jaccard, load_network, map_svg, mclp,
                     named_scenario, p_center, p_median, robust_local_search, scenario_p_median,
                     synthetic_scenarios, weighted_distance)
 from facloc.scenarios import CALIBRATION_TRUTH, SURGE, load_catalogue  # noqa: E402
@@ -44,12 +44,10 @@ RESTARTS = 30
 SCOPE = "affected"    # disaster cost = distance from surviving depots to the affected provinces
 OUT = ROOT / "results"
 
-# AFAD logistics depots as reported in secondary sources (2014-2019 news / blog lists).
-# NOT an official, current list - see README. Used only as a reference network.
-AFAD_REPORTED = ["Adana", "Adıyaman", "Afyonkarahisar", "Aksaray", "Ankara", "Antalya", "Bursa",
-                 "Denizli", "Diyarbakır", "Düzce", "Elazığ", "Erzincan", "Erzurum", "Manisa",
-                 "Kahramanmaraş", "Kastamonu", "Kırıkkale", "Kocaeli", "Muğla", "Muş", "Samsun",
-                 "Sivas", "Tekirdağ", "Van", "Balıkesir", "Hatay", "Yalova"]
+# AFAD regional logistics depots read off the depot maps of AFAD's 2024 and 2025 activity
+# reports (data/afad_depots_verified.csv). The older 2013 news list had Hatay and Kocaeli
+# instead of İstanbul and Rize.
+AFAD_REPORTED = load_afad_depots()
 
 
 def log(msg: str) -> None:
@@ -280,7 +278,7 @@ def main() -> None:
     p27 = p_median(net, len(afad)).open
     r27 = robust_local_search(net, len(afad), syn, ALPHA, "worst", restarts=4, scope=SCOPE).open
     R["afad"] = [describe(net, ys, k, lab, "afad", o, q2023) for k, lab, o in
-                 (("afad", "AFAD as reported (27)", afad), ("pm27", "p-median (27)", p27),
+                 (("afad", "AFAD (2025 activity report, 27)", afad), ("pm27", "p-median (27)", p27),
                   ("any27", "quake-anywhere worst case (27)", r27))]
     pd.DataFrame([{**{k: v for k, v in r.items() if k not in ("hist", "q2023", "depots")},
                    "depots": ", ".join(r["depots"]), **{f"hist_{k}": v for k, v in r["hist"].items()},

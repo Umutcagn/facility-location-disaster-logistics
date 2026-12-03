@@ -1,0 +1,2 @@
+{"worst": {"heuristic": ["Adýyaman", "Afyonkarahisar", "Ýstanbul", "Muþ", "Tokat"], "heuristic_obj": 319.48908769494574, "milp": ["Bolu", "Gaziantep", "Van", "Bartýn", "Yalova"], "milp_obj": 480.9203128988458, "milp_status": "FEASIBLE", "seconds": 1522}}
+{"expected": {"heuristic": ["Erzurum", "Ýstanbul", "Kahramanmaraþ", "Uþak", "Kýrýkkale"], "heuristic_obj": 215.84737019326934, "milp": ["Erzurum", "Ýstanbul", "Kahramanmaraþ", "Uþak", "Kýrýkkale"], "milp_obj": 215.84737019326934, "milp_status": "OPTIMAL", "seconds": 768}}

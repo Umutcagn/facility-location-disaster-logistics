@@ -4,10 +4,25 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from facloc import (EARTHQUAKE_2023, K_FOOTPRINT, Scenario, evaluate, footprint,
-                    historical_scenarios, jaccard, load_network, named_scenario, p_median,
-                    robust_local_search, robust_objective, robust_p_median, rupture_length_km,
-                    scenario_demand, synthetic_scenarios, weighted_distance)
+from facloc import (
+    EARTHQUAKE_2023,
+    K_FOOTPRINT,
+    Scenario,
+    evaluate,
+    footprint,
+    historical_scenarios,
+    jaccard,
+    load_network,
+    named_scenario,
+    p_median,
+    robust_local_search,
+    robust_objective,
+    robust_p_median,
+    rupture_length_km,
+    scenario_demand,
+    synthetic_scenarios,
+    weighted_distance,
+)
 from facloc.data import DATA_DIR
 from facloc.scenarios import CALIBRATION_TRUTH, load_catalogue
 

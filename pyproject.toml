@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "facloc"
+version = "2.0.0"
+description = "Disaster-relief depot location for Türkiye: classical location models, earthquake scenarios and a scenario-robust p-median."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Umutcan Kırımlı" }]
+keywords = ["facility location", "humanitarian logistics", "earthquake", "operations research", "p-median"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+    "ortools>=9.10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Repository = "https://github.com/Umutcagn/facility-location-disaster-logistics"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+# E/W pycodestyle, F pyflakes, I isort, B bugbear, UP pyupgrade, SIM simplify, NPY numpy rules
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "NPY"]
+
+[tool.ruff.lint.per-file-ignores]
+# Legacy study script, kept byte-identical in v2.0.0 so the published results stay traceable.
+# Remaining findings (long lines, import order, zip without strict=) are cosmetic; clean up later.
+"scripts/run_study.py" = ["E501", "I001", "B905"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["facloc"]

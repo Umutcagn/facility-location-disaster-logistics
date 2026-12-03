@@ -1,0 +1,40 @@
+name: pages
+
+# Publishes docs/ (static dashboard docs/dashboard.html; docs/index.html redirects to it)
+# to GitHub Pages. No build step: the dashboard is regenerated locally with
+# `python scripts/build_dashboard.py` and committed.
+#
+# Note: GitHub Pages for PRIVATE repositories requires a paid GitHub plan. On a free account
+# this workflow only takes effect once the repository is public.
+# One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the dashboard exists
+        run: test -f docs/dashboard.html && test -f docs/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4

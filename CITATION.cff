@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+type: software
+title: "Facility Location for Disaster Logistics (Türkiye): scenario-robust relief-depot location"
+abstract: >-
+  Decision-support research code that compares classical location models (p-median, p-center,
+  MCLP) with a scenario-robust p-median for siting disaster-relief depots across Türkiye's 81
+  provinces, using OSRM road distances, TÜİK 2025 population and 33 historical earthquakes
+  (1939-2023) with out-of-sample validation.
+authors:
+  - family-names: "Kırımlı"
+    given-names: "Umutcan"
+    alias: "Umutcagn"
+version: "2.0.0"
+date-released: "2026-12-03"
+license: MIT
+repository-code: "https://github.com/Umutcagn/facility-location-disaster-logistics"
+url: "https://github.com/Umutcagn/facility-location-disaster-logistics"
+keywords:
+  - facility location
+  - humanitarian logistics
+  - disaster relief
+  - earthquake
+  - robust optimization
+  - p-median
+  - Türkiye
