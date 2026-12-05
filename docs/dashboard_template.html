@@ -138,7 +138,7 @@ a { color: var(--robust); }
 
   <section>
     <h2>AFAD'ın bildirilen 27 deposu ile karşılaştırma</h2>
-    <p class="note">AFAD depo listesi resmî ve güncel bir kaynaktan değil, 2014–2019 haberlerinden derlendi. Kaba bir karşılaştırma olarak okunmalı. "Yük" sütunu 5 depolu klasik yönteme göre.</p>
+    <p class="note">AFAD depo listesi, AFAD'ın 2024 ve 2025 faaliyet raporlarındaki depo haritalarından okundu (<span class="num">data/afad_depots_verified.csv</span>). Depo büyüklükleri ve stokları bilinmiyor; kaba bir karşılaştırma olarak okunmalı. "Yük" sütunu 5 depolu klasik yönteme göre.</p>
     <div class="tablebox"><table id="tblAfad"></table></div>
   </section>
 
@@ -162,12 +162,12 @@ a { color: var(--robust); }
   <section>
     <h2>Bu çalışma neyi yapmaz</h2>
     <ul class="limits">
-      <li>Her il tek bir nokta (il merkezi) olarak alındı. İlçe düzeyinde sonuç değişebilir.</li>
+      <li>Ana sonuçlarda her il tek bir nokta (il merkezi). 973 ilçeyle yapılan ek kontrol <span class="num">docs/reports/B_ilce_talebi.md</span> içinde.</li>
       <li>Deprem etki alanı, fay kırığı uzunluğuna dayalı kaba bir kural (Wells ve Coppersmith 1994). Gerçek hasar haritası değil. 2023 depreminde 11 ilin 9'unu doğru buluyor; Diyarbakır ve Elazığ'ı kaçırıyor, Mersin, Kayseri ve Niğde'yi fazladan katıyor.</li>
-      <li>Depreme bağlı yol hasarı ve trafik modellenmedi; yol süreleri normal gün süreleri. Gerçek ulaşım süresi deprem bölgesinde daha uzun olur.</li>
-      <li>Depo kapasitesi, stok, araç filosu ve dağıtım rotası yok. Sadece "depo hangi ilde olsun" sorusu.</li>
-      <li>Yapay depremler her il merkezinde eşit olasılıkla varsayıldı. Bu bir deprem tehlike tahmini değil; tehlike haritasıyla ağırlıklandırmak bir sonraki adım.</li>
-      <li>AFAD listesi doğrulanmamış ikincil kaynaklardan. AFAD'ın gerçek performansı hakkında bir yargı değildir.</li>
+      <li>Ana sonuçlarda yol süreleri normal gün süreleri. Yol hasarı yalnızca yukarıdaki örnek varsayımla (2 kat yavaşlama) denendi; gerçek hasar verisi değil.</li>
+      <li>Stok ve araç filosu yalnızca örnek değerlerle ek analizde denendi (<span class="num">results/extensions/</span>). Dağıtım rotası yok; asıl soru "depo hangi ilde olsun".</li>
+      <li>Ana modelde yapay depremler her ilde eşit olasılıklı. Tehlike haritasıyla ağırlıklandırma yukarıda denendi; il merkezindeki tehlike gerçek bir fay kaynağı modeli değildir.</li>
+      <li>AFAD karşılaştırması yalnızca depo yerlerine bakar. AFAD'ın gerçek performansı hakkında bir yargı değildir.</li>
       <li>Sonuçlar karar desteği içindir. Gerçek bir yatırım kararı için AFAD verisi, ilçe düzeyi talep ve sahadaki uzman görüşü gerekir.</li>
     </ul>
   </section>

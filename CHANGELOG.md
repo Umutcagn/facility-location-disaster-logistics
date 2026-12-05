@@ -14,6 +14,9 @@ All notable changes to this project are documented here. The format follows
 - **District-level demand** (973 districts), **AFAD-verified depot list**, planning extensions
   (expansion, relocation, road degradation, 72-hour supply feasibility; `scripts/run_extensions.py`).
 - Dashboard sections for hazard weighting and degraded roads in 2023.
+- Main study re-run with the AFAD depot list from the 2024/2025 activity reports (Hatay, Kocaeli
+  replaced by İstanbul, Rize): AFAD normal-day distance 64.1 -> 49.8 km, depots lost in 2023
+  6 -> 5. All other results unchanged.
 
 ### Changed
 - Lint clean across the new modules (formatting only, no behaviour change); 67 tests.

@@ -108,7 +108,7 @@ All numbers below are from [`results/summary.md`](../results/summary.md).
 - **No stable "best five provinces"** (bootstrap); the design principle is more robust than the list.
 - **Heuristic optimality** of the recommended worst-case model is not proven.
 - **Earthquakes only;** floods, wildfires, landslides and compound events are not modelled.
-- **AFAD comparison** uses a 27-depot list from 2014–2019 secondary sources, not an official list.
+- **AFAD comparison** uses the 27 depots on the depot maps of AFAD's 2024/2025 activity reports.
 
 ## 9. Ethical considerations
 

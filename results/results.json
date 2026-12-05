@@ -13,7 +13,7 @@
   "population_total": 86092168,
   "population_year": 2025,
   "distance": "OSRM road network (OpenStreetMap)",
-  "runtime_s": 937
+  "runtime_s": 497
  },
  "provinces": [
   {
@@ -4209,7 +4209,7 @@
  "afad": [
   {
    "key": "afad",
-   "label": "AFAD as reported (27)",
+   "label": "AFAD (2025 activity report, 27)",
    "group": "afad",
    "depots": [
     "Adana",
@@ -4218,6 +4218,7 @@
     "Aksaray",
     "Ankara",
     "Antalya",
+    "Balıkesir",
     "Bursa",
     "Denizli",
     "Diyarbakır",
@@ -4225,38 +4226,37 @@
     "Elazığ",
     "Erzincan",
     "Erzurum",
-    "Manisa",
+    "İstanbul",
     "Kahramanmaraş",
     "Kastamonu",
     "Kırıkkale",
-    "Kocaeli",
+    "Manisa",
     "Muğla",
     "Muş",
+    "Rize",
     "Samsun",
     "Sivas",
     "Tekirdağ",
     "Van",
-    "Balıkesir",
-    "Hatay",
     "Yalova"
    ],
-   "normal_avg_km": 64.08109836425538,
+   "normal_avg_km": 49.76105443296537,
    "normal_max_h": 3.579,
    "pct_pop_within_radius": 99.33366064146509,
    "hist": {
-    "personkm": 16018505490.5,
-    "personkm_big": 12072628187.7,
+    "personkm": 16325534605.0,
+    "personkm_big": 12125292353.2,
     "late_pop": 0.0,
     "late_pct": 0.0,
     "events_with_loss": 22,
     "worst_aff_km": 288.4,
-    "mean_aff_km": 159.06920217957807,
-    "personkm_vs_pm_pct": -52.26780212692701,
-    "big_vs_pm_pct": -53.818890810970856,
+    "mean_aff_km": 163.62292849729397,
+    "personkm_vs_pm_pct": -51.35291187984373,
+    "big_vs_pm_pct": -53.61743595462214,
     "late_vs_pm_pct": -100.0
    },
    "q2023": {
-    "lost": 6,
+    "lost": 5,
     "aff_km": 342.13133515479007,
     "max_h": 5.668,
     "late_pct": 0.0

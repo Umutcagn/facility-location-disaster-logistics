@@ -127,7 +127,7 @@ History-1998 depots: Bitlis, Gaziantep, İstanbul, İzmir, Kırıkkale. Person-k
 
 | network | normal avg km | normal max h | person-km vs p-median(5) | affected people > 6 h | 2023 depots lost |
 |---|---:|---:|---:|---:|---:|
-| AFAD as reported (27) | 64 | 3.6 | -52.3% | 0.0% | 6 |
+| AFAD (2025 activity report, 27) | 50 | 3.6 | -51.4% | 0.0% | 5 |
 | p-median (27) | 32 | 3.1 | -47.2% | 0.0% | 6 |
 | quake-anywhere worst case (27) | 37 | 3.4 | -47.4% | 0.0% | 6 |
 

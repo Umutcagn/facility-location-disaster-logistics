@@ -17,7 +17,7 @@ This project compares eight location models on Türkiye's 81 provinces. It uses 
 
    The price is **21% more** distance on a normal day (161 → 194 km per person). On the 1999–2023 events alone it only breaks even with the p-median, so this gain is moderate, not decisive.
 3. **There is no stable "best 5 provinces".** In 40 bootstrap resamples, only İstanbul (85%) and Afyonkarahisar (65%) are picked consistently. The other three slots move around. The design principle is stable; the exact list of provinces is not.
-4. **More depots beat clever placement.** With 7 depots, the hazard-agnostic model cuts affected person-km by 28% and leaves 2% of affected people beyond 6 hours. With 27 depots, about the size of AFAD's reported network, nobody in any historical scenario is more than 6 hours from a surviving depot, even though 6 of the 27 reported depots lie inside the 2023 disaster area.
+4. **More depots beat clever placement.** With 7 depots, the hazard-agnostic model cuts affected person-km by 28% and leaves 2% of affected people beyond 6 hours. With 27 depots, the size of AFAD's regional depot network, nobody in any historical scenario is more than 6 hours from a surviving depot, even though 5 of AFAD's 27 depots lie inside the 2023 disaster area.
 
 The project's first version reported a 57% gain. That figure came from tuning the network to the very earthquake it was then tested on. This version retracts it.
 
@@ -71,8 +71,8 @@ Road distances confirm the old `1.3 × great-circle` assumption on average (medi
 - **Province level only.** Each province is one point. District-level demand would change the details.
 - **No post-quake road damage.** Travel times are normal-day OSRM times, so access inside the damage area is understated.
 - **Location only.** The model has no capacity, inventory, fleet or routing. It answers "which provinces", not "how much stock".
-- **Uniform synthetic quakes.** Synthetic earthquakes are equally likely everywhere. Weighting them by the AFAD seismic hazard map is the natural next step.
-- **Unverified AFAD list.** The AFAD network comes from 2014–2019 secondary sources, not an official current list. The comparison does not judge AFAD's performance.
+- **Hazard weighting is a proxy.** The main model treats synthetic quakes as equally likely everywhere. Weighting them by the ESHM20 hazard map (`scripts/run_hazard.py`) helps mildly (expected-cost model: -8.0 % vs -5.3 % disaster load) and fades under strong weighting; hazard at a province centre is not a fault-source model.
+- **AFAD list from depot maps.** The 27 AFAD depots are read off the depot maps in AFAD's 2024 and 2025 activity reports (`data/afad_depots_verified.csv`); sizes and stock are unknown. The comparison does not judge AFAD's performance.
 
 This is decision support for comparing network designs under one simplified yardstick, not an operational plan.
 

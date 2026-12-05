@@ -59,8 +59,8 @@ data file; read it before updating `provinces.csv`.
 
 - `EARTHQUAKE_2023` (`src/facloc/data.py`): the 11 provinces officially declared disaster areas after
   6 February 2023. Used for footprint calibration.
-- `AFAD_REPORTED` (`scripts/run_study.py`): 27 AFAD logistics depots as reported in **2014–2019
-  secondary sources** (news / blogs). Not an official or current list.
+- `AFAD_REPORTED` (`scripts/run_study.py`): 27 AFAD regional logistics depots read off the
+  depot maps of AFAD's 2024 and 2025 activity reports (`data/afad_depots_verified.csv`).
 - 1999 İzmit affected provinces: provinces with deaths, Bolu + Düzce combined (Düzce was part of Bolu
   in 1999). Used for calibration only.
 
