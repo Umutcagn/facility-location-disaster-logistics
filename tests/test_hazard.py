@@ -3,9 +3,20 @@ import pandas as pd
 import pytest
 
 from facloc import load_network, synthetic_scenarios
-from facloc.hazard import (METHODS, annual_rate, curve_slope, epicentre_provinces,
-                           hazard_vector, hazard_weighted_synthetic, hazard_weights, iml_at_poe,
-                           load_hazard, poe_at_iml, return_period, validate_epicentres)
+from facloc.hazard import (
+    METHODS,
+    annual_rate,
+    curve_slope,
+    epicentre_provinces,
+    hazard_vector,
+    hazard_weighted_synthetic,
+    hazard_weights,
+    iml_at_poe,
+    load_hazard,
+    poe_at_iml,
+    return_period,
+    validate_epicentres,
+)
 
 
 @pytest.fixture(scope="module")
@@ -37,14 +48,14 @@ def test_curve_helpers_recover_power_law():
     assert curve_slope(iml, poe, 0.10) == pytest.approx(3.0, rel=1e-3)
     p = poe_at_iml(iml, poe, 0.3)
     assert annual_rate(p) == pytest.approx(1 / 475, rel=1e-3)
-    assert np.isnan(iml_at_poe(iml, poe, 1e-12))          # outside the curve
+    assert np.isnan(iml_at_poe(iml, poe, 1e-12))  # outside the curve
 
 
 def test_hazard_table_complete(net, hz):
     assert len(hz) == 81 and hz["name"].is_unique
     assert set(hz["name"]) == set(net.names)
     a = hazard_vector(net, hz=hz)
-    assert (a > 0.01).all() and (a < 2.0).all()          # plausible PGA in g
+    assert (a > 0.01).all() and (a < 2.0).all()  # plausible PGA in g
     # the point map service and our curve interpolation agree
     assert np.allclose(hz["pga475_g"], hz["pga475_curve_g"], rtol=0.07)
     # 2475-year motion exceeds 475-year motion; rates fall with the threshold
@@ -54,7 +65,7 @@ def test_hazard_table_complete(net, hz):
 
 def test_known_hazard_ordering(net, hz):
     """Sanity: North Anatolian Fault provinces have higher hazard than the central plateau."""
-    a = dict(zip(net.names, hazard_vector(net, hz=hz)))
+    a = dict(zip(net.names, hazard_vector(net, hz=hz), strict=False))
     assert a["Düzce"] > a["Konya"] and a["Sakarya"] > a["Karaman"]
     assert a["Erzincan"] > a["Ankara"]
 
@@ -82,7 +93,7 @@ def test_weighted_scenarios_keep_footprints(net, hz):
     base = synthetic_scenarios(net)
     sc = hazard_weighted_synthetic(net, hz=hz)
     assert len(sc) == len(base)
-    assert all(a.affected == b.affected and a.mag == b.mag for a, b in zip(sc, base))
+    assert all(a.affected == b.affected and a.mag == b.mag for a, b in zip(sc, base, strict=False))
     assert sum(s.weight for s in sc) == pytest.approx(net.n)
     uni = hazard_weighted_synthetic(net, method="uniform", hz=hz)
     assert all(s.weight == pytest.approx(1.0) for s in uni)
@@ -101,6 +112,8 @@ def test_validation_runs(net, hz):
 
 def test_load_hazard_rejects_bad_file(tmp_path):
     p = tmp_path / "h.csv"
-    pd.DataFrame(dict(plate=[1], name=["X"], lat=[0], lon=[0], pga475_g=[0.0], source=["s"])).to_csv(p)
+    pd.DataFrame(
+        dict(plate=[1], name=["X"], lat=[0], lon=[0], pga475_g=[0.0], source=["s"])
+    ).to_csv(p)
     with pytest.raises(ValueError):
         load_hazard(p)

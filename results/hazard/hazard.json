@@ -1,0 +1,100 @@
+{
+ "meta": {
+  "p": 5,
+  "alpha": 0.5,
+  "syn_mag": 7.0,
+  "scope": "affected",
+  "n_hist": 33
+ },
+ "epicentre_check": {
+  "n_events": 33,
+  "mean_pga_epicentral": 0.36745151515151514,
+  "median_pga_epicentral": 0.317,
+  "mean_pga_all_provinces": 0.2433432098765432,
+  "mean_pga_pop_weighted": 0.28648830798058195,
+  "share_above_national_median": 0.8484848484848485,
+  "n_distinct_provinces": 25,
+  "p_uniform": 4.999750012499375e-05,
+  "p_population": 0.0024998750062496873
+ },
+ "pmedian": {
+  "open": [
+   "Adana",
+   "Ankara",
+   "Diyarbakır",
+   "İstanbul",
+   "İzmir"
+  ],
+  "normal_km": 161.0954543019523,
+  "personkm": 33559119848.4,
+  "late_pop": 5833226.0,
+  "late_pct": 6.3145459505334625,
+  "events_with_loss": 6
+ },
+ "models": [
+  {
+   "weighting": "uniform",
+   "criterion": "expected",
+   "open": [
+    "Erzurum",
+    "Kahramanmaraş",
+    "Kırıkkale",
+    "Uşak",
+    "İstanbul"
+   ],
+   "normal_km": 172.80311826042063,
+   "normal_vs_pm_pct": 7.267532165447621,
+   "personkm_vs_pm_pct": -5.335890607349681,
+   "late_pct": 11.031344178675349,
+   "events_with_loss": 6
+  },
+  {
+   "weighting": "uniform",
+   "criterion": "worst",
+   "open": [
+    "Adıyaman",
+    "Afyonkarahisar",
+    "Muş",
+    "Tokat",
+    "İstanbul"
+   ],
+   "normal_km": 194.47817538989145,
+   "normal_vs_pm_pct": 20.722323440218005,
+   "personkm_vs_pm_pct": -12.450531982587776,
+   "late_pct": 4.350083786545656,
+   "events_with_loss": 5
+  },
+  {
+   "weighting": "pga^1",
+   "criterion": "expected",
+   "open": [
+    "Kahramanmaraş",
+    "Kırıkkale",
+    "Muş",
+    "Uşak",
+    "İstanbul"
+   ],
+   "normal_km": 170.65877085822723,
+   "normal_vs_pm_pct": 5.936428558902573,
+   "personkm_vs_pm_pct": -7.992984040455653,
+   "late_pct": 9.986100526534571,
+   "events_with_loss": 6
+  },
+  {
+   "weighting": "rate>0.2g",
+   "criterion": "expected",
+   "open": [
+    "Ankara",
+    "Aydın",
+    "Gaziantep",
+    "Muş",
+    "İstanbul"
+   ],
+   "normal_km": 164.83476112368317,
+   "normal_vs_pm_pct": 2.321174633967038,
+   "personkm_vs_pm_pct": -0.43454434043196377,
+   "late_pct": 10.817565080712207,
+   "events_with_loss": 7
+  }
+ ]
+}

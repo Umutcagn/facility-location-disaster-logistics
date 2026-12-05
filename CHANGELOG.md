@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## [2.1.0] - 2026-12-05
+
+### Added
+- **Seismic-hazard weighting** of the quake-anywhere scenarios from ESHM20 (`hazard.py`,
+  `scripts/run_hazard.py`, `results/hazard/`, report `docs/reports/A_deprem_tehlikesi.md`).
+  Mild weighting improves the expected-cost model (-8.0 % vs -5.3 % disaster load, lower
+  normal-day cost); strong weighting pulls it back to the p-median. Main finding unchanged.
+- **District-level demand** (973 districts), **AFAD-verified depot list**, planning extensions
+  (expansion, relocation, road degradation, 72-hour supply feasibility; `scripts/run_extensions.py`).
+- Dashboard sections for hazard weighting and degraded roads in 2023.
+
+### Changed
+- Lint clean across the new modules (formatting only, no behaviour change); 67 tests.
+
 ## [2.0.0] - 2026-12-03
 
 Branch `v2-robust-study`. A validated rewrite of the study; results are **not comparable** with v1.

@@ -15,15 +15,28 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from facloc import (EARTHQUAKE_2023, historical_scenarios, load_afad_depots, load_network, named_scenario,  # noqa: E402
-                    synthetic_scenarios)
-from facloc.extensions import (LOAD_UNLOAD_HOURS, NEED_SHARE, TENTS_PER_PERSON,  # noqa: E402
-                               THRESHOLDS, TRUCK_CAPACITY_TENTS, evaluate_degraded,
-                               historical_score, marginal_value_curve, relocate,
-                               supply_feasibility)
+from facloc import (  # noqa: E402
+    EARTHQUAKE_2023,
+    historical_scenarios,
+    load_afad_depots,
+    load_network,
+    named_scenario,
+    synthetic_scenarios,
+)
+from facloc.extensions import (  # noqa: E402
+    LOAD_UNLOAD_HOURS,
+    NEED_SHARE,
+    TENTS_PER_PERSON,
+    THRESHOLDS,
+    TRUCK_CAPACITY_TENTS,
+    evaluate_degraded,
+    historical_score,
+    marginal_value_curve,
+    relocate,
+    supply_feasibility,
+)
 
 OUT = ROOT / "results" / "extensions"
 ALPHA, SCOPE, SYN_MAG = 0.5, "affected", 7.0
@@ -57,7 +70,8 @@ def main() -> None:
     afad = idx["afad27"]
     pm_personkm = historical_score(net, idx["pmedian5"], hist)["personkm"]
     J: dict = dict(meta=dict(alpha=ALPHA, scope=SCOPE, syn_mag=SYN_MAG, n_hist=len(hist),
-                             n_syn=len(syn), afad_list_status="AFAD 2024/2025 activity reports (depot maps)",
+                             n_syn=len(syn),
+                             afad_list_status="AFAD 2024/2025 activity reports (depot maps)",
                              degradation=DEGRADATION, base_degradation=BASE_DEG,
                              tents_per_person=TENTS_PER_PERSON, need_share=NEED_SHARE,
                              truck_capacity_tents=TRUCK_CAPACITY_TENTS,
@@ -106,7 +120,7 @@ def main() -> None:
                             max_hours=r.max_hours_degraded, avg_km=r.avg_km_affected,
                             **{f"pct_beyond_{int(h)}h": 100 * r.beyond_degraded[h] / r.affected_pop
                                for h in THRESHOLDS}))
-            aff = late = mh = 0.0
+            aff = mh = 0.0
             beyond = {h: 0.0 for h in THRESHOLDS}
             worst = 0.0
             for s in hist:
@@ -156,7 +170,8 @@ def main() -> None:
         for H in (24.0, 48.0, 72.0):
             run(key, "time window h (base stock & fleet)", H, hours_limit=H)
         for lab, (a, b) in DEGRADATION.items():
-            run(key, "road degradation (base stock & fleet)", lab, factor_inside=a, factor_boundary=b)
+            run(key, "road degradation (base stock & fleet)", lab, factor_inside=a,
+                factor_boundary=b)
         r = run(key, "equity objective (base)", "equity", objective="equity")
     feas = pd.DataFrame(feas)
     feas.to_csv(OUT / "feasibility_2023.csv", index=False)
@@ -183,17 +198,20 @@ def write_summary(J, exp, rel, d23, dh, feas, byp) -> None:
     md = ["# Planning extensions", "",
           f"Synthetic M{SYN_MAG} quake-anywhere scenarios (81), alpha = {ALPHA}, disaster cost = "
           "average road km from surviving depots to the affected provinces. AFAD-27 = the "
-          "27 regional depots read off the depot maps of AFAD's 2024/2025 activity reports. Stock, fleet and "
+          "27 regional depots read off the depot maps of AFAD's 2024/2025 activity reports. "
+          "Stock, fleet and "
           "degradation parameters are **illustrative**, not AFAD data.", "",
           "## a) Adding depots to AFAD-27", "",
           "| criterion | k | added | normal avg km | disaster km | disaster vs k=0 | "
-          "hist person-km vs p-median(5) | hist people > 6 h |", "|---|---:|---|---:|---:|---:|---:|---:|"]
+          "hist person-km vs p-median(5) | hist people > 6 h |",
+          "|---|---:|---|---:|---:|---:|---:|---:|"]
     for r in exp.itertuples():
         md.append(f"| {r.criterion} | {r.k} | {r.added or '-'} | {f(r.normal_avg_km, 1)} | "
                   f"{f(r.disaster, 1)} | {r.disaster_gain_vs_k0_pct:+.1f}% | "
                   f"{r.hist_personkm_vs_pm5_pct:+.1f}% | {f(r.hist_late_pct, 2)}% |")
     md += ["", "## a) Relocating AFAD-27 depots (close m, open m)", "",
-           "| criterion | moves | closed | opened | normal avg km | disaster km | disaster vs now | "
+           "| criterion | moves | closed | opened | normal avg km | disaster km | "
+           "disaster vs now | "
            "objective vs now | hist person-km vs p-median(5) |",
            "|---|---:|---|---|---:|---:|---:|---:|---:|"]
     for r in rel.itertuples():
@@ -225,7 +243,8 @@ def write_summary(J, exp, rel, d23, dh, feas, byp) -> None:
            f"{f(feas.demand_tents.iloc[0])} tents. Truck = {m['truck_capacity_tents']} tents, "
            f"{m['load_unload_hours']} h handling per round trip, roads '{BASE_DEG}'. "
            f"Base case: {f(BASE_STOCK)} tents and {BASE_TRUCKS} trucks per depot.", "",
-           "| sweep | value | p-median 5 | quake-anywhere 5 | AFAD-27 |", "|---|---|---:|---:|---:|"]
+           "| sweep | value | p-median 5 | quake-anywhere 5 | AFAD-27 |",
+           "|---|---|---:|---:|---:|"]
     for (sw, v), g in feas.groupby(["sweep", "value"], sort=False):
         cells = {r.network: r for r in g.itertuples()}
         md.append(f"| {sw} | {v if isinstance(v, str) else f(v)} | " + " | ".join(

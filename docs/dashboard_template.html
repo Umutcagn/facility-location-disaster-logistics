@@ -143,6 +143,18 @@ a { color: var(--robust); }
   </section>
 
   <section>
+    <h2>Deprem tehlike haritasıyla ağırlıklandırma</h2>
+    <p class="note" id="hzNote"></p>
+    <div class="tablebox"><table id="tblHz"></table></div>
+  </section>
+
+  <section>
+    <h2>2023'te yollar hasar görseydi</h2>
+    <p class="note">Deprem bölgesi içindeki yolculuk süresi 2 kat, sınırdaki 1,2 kat uzatıldı (örnek varsayım). 11 ilde en yakın sağlam depodan uzaklık.</p>
+    <div class="tablebox"><table id="tblDeg"></table></div>
+  </section>
+
+  <section>
     <h2>Duyarlılık</h2>
     <div class="tablebox"><table id="tblSens"></table></div>
   </section>
@@ -348,6 +360,21 @@ function ticks(a, b, n = 5) { const raw = (b - a) / n, st = Math.pow(10, Math.fl
 // ---- AFAD table
 $("#tblAfad").innerHTML = `<thead><tr><th>Ağ</th><th class="r">Normal gün km</th><th class="r">En uzak il sa</th><th class="r">Yük</th><th class="r">6 sa+ kalan</th><th class="r">Depo kaybı olan deprem</th><th class="r">2023: yıkılan depo</th></tr></thead><tbody>` +
   D.afad.map(r => `<tr><td>${LABEL[r.key]}</td><td class="r">${fmt(r.normal_avg_km)}</td><td class="r">${fmt(r.normal_max_h, 1)}</td><td class="r">${pct(r.hist.personkm_vs_pm_pct)}</td><td class="r">%${fmt(r.hist.late_pct, 1)}</td><td class="r">${r.hist.events_with_loss}</td><td class="r">${r.q2023.lost}</td></tr>`).join("") + "</tbody>";
+
+// ---- unit A: hazard weighting, and road degradation in 2023
+if (D.hazard) {
+  const W = {"uniform": "Eşit (her il aynı olasılık)", "pga^1": "Tehlike haritası, hafif", "rate>0.2g": "Tehlike haritası, güçlü"};
+  const C = {"expected": "ortalama", "worst": "en kötü"};
+  const v = D.hazard.epicentre_check;
+  $("#hzNote").textContent = `Yapay depremler, Avrupa deprem tehlike modeline (ESHM20) göre ağırlıklandırıldı. Geçmiş 33 depremin %${fmt(100 * v.share_above_national_median)}'i tehlikesi ülke ortancasından yüksek illerde. Modeller bu depremleri hiç görmedi; değişim klasik p-medyana göre (eksi = daha iyi).`;
+  $("#tblHz").innerHTML = `<thead><tr><th>Ağırlık</th><th>Ölçüt</th><th>Seçilen depolar</th><th class="r">Yük</th><th class="r">Normal gün bedeli</th><th class="r">6 sa+ kalan</th></tr></thead><tbody>` +
+    D.hazard.models.map(r => `<tr><td>${W[r.weighting] || r.weighting}</td><td>${C[r.criterion]}</td><td>${r.open.join(", ")}</td><td class="r">${pct(r.personkm_vs_pm_pct)}</td><td class="r">${pct(r.normal_vs_pm_pct)}</td><td class="r">%${fmt(r.late_pct, 1)}</td></tr>`).join("") + "</tbody>";
+}
+if (D.degraded) {
+  const N = {"pmedian5": "Klasik p-medyan (5)", "anyworst5": "Her yerde, en kötü (5)", "afad27": "AFAD (27)"};
+  $("#tblDeg").innerHTML = `<thead><tr><th>Ağ</th><th class="r">Yıkılan depo</th><th class="r">Ort. saat</th><th class="r">En uzun saat</th><th class="r">6 sa+ kalan</th></tr></thead><tbody>` +
+    D.degraded.map(r => `<tr><td>${N[r.network] || r.network}</td><td class="r">${r.depots_lost}</td><td class="r">${fmt(r.mean_hours, 1)}</td><td class="r">${fmt(r.max_hours, 1)}</td><td class="r">%${fmt(r.pct_beyond_6h, 1)}</td></tr>`).join("") + "</tbody>";
+}
 
 // ---- sensitivity
 (() => {

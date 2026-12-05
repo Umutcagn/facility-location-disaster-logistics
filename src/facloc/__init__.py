@@ -34,7 +34,8 @@ from .scenarios import (
     synthetic_scenarios,
 )
 
-__all__ = ["EARTHQUAKE_2023", "Network", "haversine_matrix", "load_afad_depots", "load_network", "map_svg",
+__all__ = ["EARTHQUAKE_2023", "Network", "haversine_matrix", "load_afad_depots", "load_network",
+           "map_svg",
            "Solution", "covered_population", "disaster_cost", "max_distance", "mclp",
            "p_center", "p_median", "scenario_p_median", "weighted_distance",
            "ScenarioResult", "evaluate", "expected_cost", "robust_local_search",

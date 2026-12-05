@@ -16,9 +16,10 @@ Weighting methods (`hazard_weights`):
             the Wald et al. 1999 regression Imm = 3.66 log10(PGA[cm/s2]) - 1.66 gives 0.24 g for
             VII and 0.13 g for VI). lambda = -ln(1 - PoE50) / 50 from the ESHM20
             hazard curve (Poisson assumption, as in the hazard model itself). This is the quantity a
-            scenario-based risk study would use to weight scenario events (cf. Jayaram & Baker 2010).
-  "power"   pi_i proportional to PGA475_i ** b. If hazard curves are locally linear in log-log space,
-            lambda(a) = k0 * a**(-k) (Cornell et al. 2002), then for a fixed threshold a*
+            scenario-based risk study would use to weight scenario events
+            (cf. Jayaram & Baker 2010).
+  "power"   pi_i proportional to PGA475_i ** b. If hazard curves are locally linear in log-log
+            space, lambda(a) = k0 * a**(-k) (Cornell et al. 2002), then for a fixed threshold a*
             lambda_i(a*) = (1/475) * (PGA475_i / a*)**k, i.e. pi_i ~ PGA475_i**k. So b = k (the
             hazard-curve slope, typically 2-4) approximates "rate"; b = 1 is a mild weighting.
   "uniform" all weights 1 (the original hazard-agnostic set).
@@ -28,6 +29,7 @@ Weights are normalised to mean 1, so sum(weights) = number of scenarios; robust.
 Caveat: the hazard at a province centre measures how often that place shakes, not how often an M7
 rupture is centred there. It is a defensible proxy, not a source model.
 """
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -40,7 +42,7 @@ from .scenarios import K_FOOTPRINT, Scenario, load_catalogue, synthetic_scenario
 
 HAZARD_CSV = DATA_DIR / "hazard_provinces.csv"
 INVESTIGATION_YEARS = 50.0
-POE_475 = 0.10            # 10 % in 50 years  <=> return period 475 years
+POE_475 = 0.10  # 10 % in 50 years  <=> return period 475 years
 RATE_COLUMNS = {0.1: "rate_0p1g", 0.2: "rate_0p2g", 0.4: "rate_0p4g"}
 METHODS = ("rate", "power", "uniform")
 
@@ -84,7 +86,7 @@ def curve_slope(iml, poe, target: float = POE_475) -> float:
     ok = lam > 0
     iml, lam = iml[ok], lam[ok]
     lt = annual_rate(target)
-    j = int(np.searchsorted(-lam, -lt))           # first point with lam < lt
+    j = int(np.searchsorted(-lam, -lt))  # first point with lam < lt
     j = min(max(j, 1), len(lam) - 1)
     return float(-(np.log(lam[j]) - np.log(lam[j - 1])) / (np.log(iml[j]) - np.log(iml[j - 1])))
 
@@ -102,7 +104,9 @@ def load_hazard(path: Path = HAZARD_CSV) -> pd.DataFrame:
     return df
 
 
-def hazard_vector(net: Network, column: str = "pga475_g", hz: pd.DataFrame | None = None) -> np.ndarray:
+def hazard_vector(
+    net: Network, column: str = "pga475_g", hz: pd.DataFrame | None = None
+) -> np.ndarray:
     """Values of `column` in the order of net.names."""
     hz = load_hazard() if hz is None else hz
     s = hz.set_index("name")[column]
@@ -113,8 +117,14 @@ def hazard_vector(net: Network, column: str = "pga475_g", hz: pd.DataFrame | Non
 
 
 # ---------------------------------------------------------------- weights and scenarios
-def hazard_weights(net: Network, method: str = "rate", pga=None, b: float = 1.0,
-                   threshold_g: float = 0.2, hz: pd.DataFrame | None = None) -> np.ndarray:
+def hazard_weights(
+    net: Network,
+    method: str = "rate",
+    pga=None,
+    b: float = 1.0,
+    threshold_g: float = 0.2,
+    hz: pd.DataFrame | None = None,
+) -> np.ndarray:
     """Scenario weight per province (mean 1). `pga` overrides the PGA475 column (method="power")."""
     if method not in METHODS:
         raise ValueError(f"method must be one of {METHODS}, got {method!r}")
@@ -124,10 +134,12 @@ def hazard_weights(net: Network, method: str = "rate", pga=None, b: float = 1.0,
         a = hazard_vector(net, "pga475_g", hz) if pga is None else np.asarray(pga, float)
         if a.shape != (net.n,) or (a <= 0).any():
             raise ValueError("pga must be a positive vector with one value per province")
-        w = a ** b
+        w = a**b
     else:
         if pga is not None:
-            raise ValueError("method='rate' uses the hazard curves; pass pga only with method='power'")
+            raise ValueError(
+                "method='rate' uses the hazard curves; pass pga only with method='power'"
+            )
         col = RATE_COLUMNS.get(threshold_g)
         if col is None:
             raise ValueError(f"threshold_g must be one of {sorted(RATE_COLUMNS)}")
@@ -137,14 +149,23 @@ def hazard_weights(net: Network, method: str = "rate", pga=None, b: float = 1.0,
     return w / w.mean()
 
 
-def hazard_weighted_synthetic(net: Network, mag: float = 7.0, pga=None, method: str = "rate",
-                              b: float = 1.0, threshold_g: float = 0.2, k: float = K_FOOTPRINT,
-                              hz: pd.DataFrame | None = None) -> list[Scenario]:
+def hazard_weighted_synthetic(
+    net: Network,
+    mag: float = 7.0,
+    pga=None,
+    method: str = "rate",
+    b: float = 1.0,
+    threshold_g: float = 0.2,
+    k: float = K_FOOTPRINT,
+    hz: pd.DataFrame | None = None,
+) -> list[Scenario]:
     """`synthetic_scenarios` (one M`mag` quake per province centre) with hazard-based weights."""
     w = hazard_weights(net, method, pga, b, threshold_g, hz)
     tag = {"rate": f"rate>{threshold_g:g}g", "power": f"pga^{b:g}", "uniform": "uniform"}[method]
-    return [Scenario(f"{s.name}[{tag}]", s.affected, float(wi), s.year, s.mag)
-            for s, wi in zip(synthetic_scenarios(net, mag, k), w)]
+    return [
+        Scenario(f"{s.name}[{tag}]", s.affected, float(wi), s.year, s.mag)
+        for s, wi in zip(synthetic_scenarios(net, mag, k), w, strict=False)
+    ]
 
 
 # ---------------------------------------------------------------- validation
@@ -154,15 +175,29 @@ def epicentre_provinces(net: Network, catalogue: pd.DataFrame | None = None) -> 
     rows = []
     for ev, g in cat.groupby("event", sort=False):
         r = g.loc[g["mag"].idxmax()]
-        h = haversine_matrix(np.r_[net.lat, r.lat], np.r_[net.lon, r.lon])[:net.n, net.n]
+        h = haversine_matrix(np.r_[net.lat, r.lat], np.r_[net.lon, r.lon])[: net.n, net.n]
         i = int(h.argmin())
-        rows.append(dict(event=ev, mag=float(r.mag), lat=float(r.lat), lon=float(r.lon),
-                         province=net.names[i], idx=i, dist_km=float(h[i])))
+        rows.append(
+            dict(
+                event=ev,
+                mag=float(r.mag),
+                lat=float(r.lat),
+                lon=float(r.lon),
+                province=net.names[i],
+                idx=i,
+                dist_km=float(h[i]),
+            )
+        )
     return pd.DataFrame(rows)
 
 
-def validate_epicentres(net: Network, pga=None, catalogue: pd.DataFrame | None = None,
-                        n_perm: int = 20000, seed: int = 0) -> dict:
+def validate_epicentres(
+    net: Network,
+    pga=None,
+    catalogue: pd.DataFrame | None = None,
+    n_perm: int = 20000,
+    seed: int = 0,
+) -> dict:
     """Do the historical epicentres fall in higher-hazard provinces than a random province?
 
     Statistic: mean PGA475 of the nearest province of each event (33 events).
